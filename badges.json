@@ -1,0 +1,81 @@
+{
+  "_comment": "Badges TikTok Pulse draws after a name. The app reads this file from the repository at startup and every five minutes, so a badge is added by editing it here -- no new build, no update.",
+  "_fields": {
+    "id": "anything, as long as it is unique",
+    "users": "TikTok account ids, the numeric ones that do not change with the username",
+    "image": "a path in this repository; leave it out for the mod's own note",
+    "colour": "RRGGBB to paint the image with; leave it out to keep its own colours",
+    "title": "the heading of the window the badge opens",
+    "text": "what the window says",
+    "button": "what the window's button says",
+    "*_ru, *_uk": "the same field in that language; the app picks by the phone's language"
+  },
+  "badges": [
+    {
+      "id": "owner",
+      "users": [],
+      "colour": "8DD1B0",
+      "title": "TikTok Pulse",
+      "text": "The founder of Margy and MargyT",
+      "text_ru": "Основатель Margy и MargyT",
+      "text_uk": "Засновник Margy і MargyT",
+      "button": "Got it",
+      "button_ru": "Понятно",
+      "button_uk": "Зрозуміло"
+    },
+    {
+      "id": "helper",
+      "users": [],
+      "colour": "64B5F6",
+      "title": "TikTok Pulse",
+      "text": "помог с разработкой TikTok Pulse",
+      "button": "Got it",
+      "button_ru": "Понятно",
+      "button_uk": "Зрозуміло"
+    },
+    {
+      "id": "hype",
+      "users": [],
+      "colour": "E57373",
+      "title": "TikTok Pulse",
+      "text": "мемодел, хайпует плесень",
+      "button": "Got it",
+      "button_ru": "Понятно",
+      "button_uk": "Зрозуміло"
+    },
+    {
+      "id": "icon",
+      "users": [],
+      "colour": "B388FF",
+      "title": "TikTok Pulse",
+      "text": "drew an icon TikTok Pulse ships with",
+      "text_ru": "нарисовал иконку, которая есть в TikTok Pulse",
+      "text_uk": "намалював іконку, яка є в TikTok Pulse",
+      "button": "Got it",
+      "button_ru": "Понятно",
+      "button_uk": "Зрозуміло"
+    },
+    {
+      "id": "supporter",
+      "users": [],
+      "colour": "FF6FA5",
+      "title": "TikTok Pulse",
+      "text": "supported the making of TikTok Pulse",
+      "text_ru": "поддержал разработку TikTok Pulse",
+      "text_uk": "підтримав розробку TikTok Pulse",
+      "button": "Got it",
+      "button_ru": "Понятно",
+      "button_uk": "Зрозуміло"
+    },
+    {
+      "id": "chonky",
+      "users": [],
+      "colour": "FFE9A0",
+      "title": "TikTok Pulse",
+      "text": "толстопузая маргиТ",
+      "button": "uhh nope",
+      "button_ru": "нет",
+      "button_uk": "no"
+    }
+  ]
+}

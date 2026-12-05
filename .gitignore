@@ -1,0 +1,52 @@
+
+# Someone else's: the original apk and anything derived from it.
+apk/
+work/
+build/
+
+# Downloaded tooling
+tools/
+
+# Packed plugins: the sources are here, the zip is a build artefact
+*.mtp
+
+# Somebody else's source, shared in confidence and not ours to publish.
+# Read it here, take ideas from it, never commit a line of it.
+reference/
+vendor/
+*-source/
+*_source/
+
+__pycache__/
+*.pyc
+tools/jadx/
+
+# Server secrets, runtime databases and deploy archives.
+/server/ai.key
+/server/elisart.key
+/server/margyai.db*
+/server/*.db
+/server/*.db-*
+/server_update.zip
+
+# Local agent configuration, not part of the project.
+/.gemini/
+/.opencode/
+
+# Credentials, tokens and environment files. Never commit real values.
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.pem
+/server/bot.txt
+/server/admin.txt
+/server/mc.key
+/server/margychat.key
+/server/supporters.txt
+*.sqlite
+*.sqlite3
+
+# Test and editor caches.
+.pytest_cache/

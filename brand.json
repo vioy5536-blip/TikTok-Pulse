@@ -1,0 +1,45 @@
+{
+  "_comment": "Single source of truth for the visible brand. Internal identifiers stay locked to the MargyT base during the rebrand so existing settings, plugins, patches and updates keep working. The base author's attribution is kept beside the fork's.",
+  "schema": 1,
+  "brand": {
+    "name": "TikTok Pulse",
+    "short_name": "TikTok Pulse",
+    "name_ru": "TikTok Pulse",
+    "name_uk": "TikTok Pulse",
+    "name_en": "TikTok Pulse",
+    "tagline_ru": "Мод TikTok с характером: тихо, быстро, по-своему.",
+    "tagline_uk": "Мод TikTok з характером: тихо, швидко, по-своєму.",
+    "tagline_en": "A TikTok mod with a pulse."
+  },
+  "internal": {
+    "id": "margyt",
+    "package": "cat.narezany.margyt",
+    "prefs": "margyt",
+    "authority_marker": ".margyt"
+  },
+  "server": {
+    "base": "https://margy.narez.xyz",
+    "api": "https://margy.narez.xyz/api",
+    "legacy_base": "https://margy.narez.xyz",
+    "catalog": "https://git.narez.xyz/narezany/MargyT/raw/branch/main/patcher/catalog.json",
+    "version": "https://raw.githubusercontent.com/vioy5536-blip/TikTok-Pulse/main/version.json",
+    "site": "https://margy.narez.xyz"
+  },
+  "telegram": {
+    "channel": "https://t.me/Pulse_TikTok",
+    "forum": "https://t.me/pulseforumm",
+    "store": "https://t.me/Pulse_TikTok"
+  },
+  "author": {
+    "name": "pushistoe",
+    "source": "https://github.com/vioy5536-blip",
+    "telegram": "https://t.me/pyshistoe",
+    "tiktok": "https://tiktok.com/@pyshistoe"
+  },
+  "base": {
+    "name": "narezany",
+    "source": "https://git.narez.xyz/narezany/MargyT",
+    "telegram": "https://t.me/narezany",
+    "tiktok": "https://tiktok.com/@narezany"
+  }
+}

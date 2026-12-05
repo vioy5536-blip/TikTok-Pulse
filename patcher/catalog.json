@@ -1,0 +1,391 @@
+{
+  "_comment": "What the TikTok Pulse Patcher reads to know which mods there are, what each is made from and where the patch is. Read from the project's own git server, so a link here can be changed for everybody without an update.",
+  "channel": "https://t.me/Pulse_TikTok",
+  "mods": [
+    {
+      "id": "margyt",
+      "name": "TikTok Pulse",
+      "icon": "margyt",
+      "package": "com.zhiliaoapp.musically",
+      "about": {
+        "ru": "TikTok Pulse — мод TikTok: оформление Material 3, скачивание без водяного знака, подмена региона, значки и многое другое.",
+        "uk": "TikTok Pulse — мод TikTok: оформлення Material 3, завантаження без водяного знака, підміна регіону, значки та багато іншого.",
+        "en": "TikTok Pulse is a TikTok mod: Material 3 looks, downloads without a watermark, a region of your choice, badges and a lot more."
+      },
+      "releases": [
+        {
+          "version": "2.4.1",
+          "beta": false,
+          "base": {
+            "name": "TikTok 47.9.3",
+            "sha256": "7321ae3537572004956e2308c7eb5b1d82e6eb536c2c2fac432f3d8a1801ff70",
+            "size": 483027063,
+            "sources": [
+              {
+                "name": "margy.narez.xyz",
+                "url": "https://margy.narez.xyz/original/tiktok-47-9-3.apk",
+                "direct": true
+              }
+            ]
+          },
+          "patch": {
+            "url": "https://git.narez.xyz/narezany/MargyT/releases/download/v2.4.1/margyt-2.4.1.mpatch",
+            "sha256": "d2d79109591d9a30fd569a58e812399481c806f63859a5ae1d2296f4960b16a5",
+            "size": 88330776
+          },
+          "result": {
+            "sha256": "e0ccdc21cb91ac79e7931cb03de7862ff332f83415b7ebdb3669fcb4b6b221a0",
+            "size": 541882525
+          },
+          "notes": {
+            "ru": "TikTok обновлён до 47.9.3. Fluent в стиле Windows 11. Быстрые настройки по долгому нажатию на «Главную». Режим производительности. Подтверждение аккаунта через комментарий за пару секунд. Подарочные коды, письмо саппортерам со ссылкой в закрытый чат. Дата регистрации в профилях, скачивание стикеров из комментариев, новое обучение. Комментарии без размытия и лагов, мятная нота снова по умолчанию. Исправлены папки входящих, офлайн, автопродление серий. Меньше вылетов.",
+            "uk": "TikTok оновлено до 47.9.3. Fluent у стилі Windows 11. Швидкі налаштування довгим натисканням на «Головну». Режим продуктивності. Підтвердження акаунта через коментар за кілька секунд. Подарункові коди, лист саппортерам із посиланням у закритий чат. Дата реєстрації в профілях, завантаження стікерів із коментарів, нове навчання. Коментарі без розмиття й лагів, м'ятна нота знову за замовчуванням. Виправлено теки вхідних, офлайн, автоподовження серій. Менше вильотів.",
+            "en": "TikTok updated to 47.9.3. Fluent in the Windows 11 style. Quick settings on a long press of Home. Performance mode. Account proof by a comment in a couple of seconds. Gift codes, a letter for supporters with a link to the private chat. Registration date in profiles, saving stickers from comments, a new tutorial. Comments without blur and lag, the mint note is the default icon again. Fixed inbox folders, offline videos, streak keeping. Fewer crashes."
+          }
+        },
+        {
+          "version": "2.4.0",
+          "beta": false,
+          "base": {
+            "name": "TikTok 47.2.41",
+            "sha256": "4bcad2a15ac82da68d373629a9520f855781c3ec46f0e2937e605040285ba75c",
+            "size": 346017026,
+            "sources": [
+              {
+                "name": "margy.narez.xyz",
+                "url": "https://margy.narez.xyz/original/tiktok-47-2-41.apk",
+                "direct": true
+              }
+            ]
+          },
+          "patch": {
+            "url": "https://git.narez.xyz/narezany/MargyT/releases/download/v2.4.0/margyt-2.4.0.mpatch",
+            "sha256": "13c355a3efdd11cd2ce378cfc7186af6a5a18c3edceb17b1f9b378f8342a1393",
+            "size": 80222522
+          },
+          "result": {
+            "sha256": "1a06e5c84c5c9749dbd682093b9b22123e54527dd01a6af215ffd99102cf6c21",
+            "size": 402955544
+          },
+          "notes": {
+            "ru": "Мини-игра «Нарезанный против Селфкодинга», письмо-приглашение и значок-колпак до 27 ноября, торт вместо лайка 24 ноября. Почтовый ящик. Режим Ambient для видео и фото. Эффекты прокрутки ленты, фильтр скрытой рекламы по словам, блокировка TikTok и чатов, призрак без просмотров. MD3-чат, анимации интерфейса, лайк коммента двойным нажатием, опросы без голосования, лайки историй, полные числа, «Прочитать всё», продолжение видео. «Без рекомендаций» в смешнявках, раздел «Приватность», новая иконка. Меньше вылетов. Спасибо ttcuz, SkyTok и LotusTok.",
+            "uk": "Міні-гра «Нарізаний проти Селфкодингу», лист-запрошення і значок-ковпак до 27 листопада, торт замість вподобання 24 листопада. Поштова скринька. Режим Ambient для відео й фото. Ефекти прокручування стрічки, фільтр прихованої реклами за словами, блокування TikTok і чатів, привид без переглядів. MD3-чат, анімації інтерфейсу, вподобання коментаря подвійним натисканням, опитування без голосування, вподобання історій, повні числа, «Прочитати все», продовження відео. «Без рекомендацій» у розвагах, розділ «Приватність», нова іконка. Менше вильотів. Дякуємо ttcuz, SkyTok і LotusTok.",
+            "en": "The mini game \"Narezany vs Selfcoding\", an invitation letter and a party hat badge until 27 November, a cake instead of the like on 24 November. A mailbox. Ambient mode for videos and photos. Feed scroll effects, a hidden advert filter by words, a lock for TikTok and chats, ghost mode without video views. MD3 chat, interface animations, double-tap to like a comment, poll results without voting, story likes, full numbers, \"Read all\", resuming videos. \"No recommendations\" in the fun section, a Privacy section, a new icon. Fewer crashes. Thanks to ttcuz, SkyTok and LotusTok."
+          }
+        },
+        {
+          "version": "2.3.0",
+          "beta": false,
+          "base": {
+            "name": "TikTok 47.2.41",
+            "sha256": "4bcad2a15ac82da68d373629a9520f855781c3ec46f0e2937e605040285ba75c",
+            "size": 346017026,
+            "sources": [
+              {
+                "name": "margy.narez.xyz",
+                "url": "https://margy.narez.xyz/original/tiktok-47-2-41.apk",
+                "direct": true
+              }
+            ]
+          },
+          "patch": {
+            "url": "https://git.narez.xyz/narezany/MargyT/releases/download/v2.3.0/margyt-2.3.0.mpatch",
+            "sha256": "db3b8c84b86c1a532e495508ceddf8c9a1addb57b43725b43c26e82a90798cbc",
+            "size": 74293276
+          },
+          "result": {
+            "sha256": "842c33f0d4594c047032d404dfdd760b9ea36e93964c30a82ee114cef40cbfc3",
+            "size": 397625824
+          },
+          "notes": {
+            "ru": "Тема «Вайс-Сити (GTA VI)» с градиентами и иконка Вайс-Сити по умолчанию (обычная иконка MargyT в настройках). Акцент теперь внутри тем, выбранная готовая тема отмечается. Встроена «Анимация текста», размытие в движении, чистые ссылки при копировании, статистика видео, готовые цвета для темы Material. Антивыгорание больше не просвечивает нижнюю полосу. Меньше лагов. Убраны деп-калькулятор и плитки во входящих.",
+            "uk": "Тема «Вайс-Сіті (GTA VI)» з градієнтами та іконка Вайс-Сіті за замовчуванням (звичайна іконка MargyT у налаштуваннях). Акцент тепер усередині тем, вибрана готова тема позначається. Вбудовано «Анімацію тексту», розмиття в русі, чисті посилання під час копіювання, статистику відео, готові кольори для теми Material. Антивигорання більше не просвічує нижню смугу. Менше лагів. Прибрано деп-калькулятор і плитки у вхідних.",
+            "en": "Vice City (GTA VI) theme with gradients and the Vice City icon by default (the usual MargyT icon is in the settings). Accent colour now lives inside themes, and the chosen preset is ticked. Built-in text animation, motion blur, clean links when copying, video stats, preset colours for the Material theme. Anti burn-in no longer makes the bottom strip see-through. Less lag. Removed the dep calculator and the inbox tiles."
+          }
+        },
+        {
+          "version": "2.2.3",
+          "beta": false,
+          "base": {
+            "name": "TikTok 47.2.41",
+            "sha256": "4bcad2a15ac82da68d373629a9520f855781c3ec46f0e2937e605040285ba75c",
+            "size": 346017026,
+            "sources": [
+              {
+                "name": "margy.narez.xyz",
+                "url": "https://margy.narez.xyz/original/tiktok-47-2-41.apk",
+                "direct": true
+              }
+            ]
+          },
+          "patch": {
+            "url": "https://git.narez.xyz/narezany/MargyT/releases/download/v2.2.3/margyt-2.2.3.mpatch",
+            "sha256": "e0689fee1e755c2a9700c2b84a7e370990a53fbe7ee4d013d4981c599e4ca29b",
+            "size": 73898936
+          },
+          "result": {
+            "sha256": "5383a8c1a8d102c8f68105566126aaa3816d8ddf9dc37df2aae5e692a49cc3ca",
+            "size": 397199654
+          },
+          "notes": {
+            "ru": "Исправлены пропадающая анимация лайка, доступ к служебным чатам, счётчики, обрезание аватарок и цвет имён во входящих. Кнопка нового чата больше не остаётся поверх переписки. Добавлены недостающие английские и украинские переводы. Предпросмотр рамок учитывает форму аватарки. Оформление самих переписок Material 3 удалено.",
+            "uk": "Виправлено зникнення анімації вподобання, доступ до службових чатів, лічильники, обрізання аватарок і колір імен у вхідних. Кнопка нового чату більше не залишається поверх листування. Додано відсутні англійські й українські переклади. Попередній перегляд рамок враховує форму аватарки. Оформлення самих чатів Material 3 видалено.",
+            "en": "Fixed disappearing double-tap hearts, access to service chats, unread counters, clipped story avatars and chat name colours in the inbox. The new chat button no longer stays over conversations. Added missing English and Ukrainian translations. Frame previews now follow the avatar shape. Removed the Material 3 conversation design."
+          }
+        },
+        {
+          "version": "2.2.2",
+          "beta": false,
+          "base": {
+            "name": "TikTok 47.2.41",
+            "sha256": "4bcad2a15ac82da68d373629a9520f855781c3ec46f0e2937e605040285ba75c",
+            "size": 346017026,
+            "sources": [
+              {
+                "name": "margy.narez.xyz",
+                "url": "https://margy.narez.xyz/original/tiktok-47-2-41.apk",
+                "direct": true
+              }
+            ]
+          },
+          "patch": {
+            "url": "https://git.narez.xyz/narezany/MargyT/releases/download/v2.2.2/margyt-2.2.2.mpatch",
+            "sha256": "01a0395a58c2d702eafc0de0ea73c5d1aeb1c78246480ddc8d8c7b69249da928",
+            "size": 73903092
+          },
+          "result": {
+            "sha256": "d6c8248df972c7e85a30e5af6bbef71bb9af37d4e5542b2860621fc2491d437a",
+            "size": 397203750
+          },
+          "notes": {
+            "ru": "More Fun Update. Новый Material 3 профиль, «Входящие» и переписки со светлой и тёмной темами. Сердечко после двойного тапа летит в кнопку лайка. Полноэкранный космос в благодарностях с пасхалками и тилкайо. «Лаги» в смешнявках с фейковым окном Android. Округлый шрифт Nunito по умолчанию, меньше разделителей, исправленный поиск настроек и быстрые переходы между страницами. Базовые функции включены без лишних тумблеров: удаление рекламы, скруглённые карточки, перемотка, дата, восстановление звука, запрет TikTok менять яркость, папки и сохранение удалённых сообщений. Убраны фильтр хештегов, скрытие кнопок видео и чистка входящих. Исправлены кольца историй, счётчики, кнопки профиля и админка. Закрепление скорости остаётся выключенным по умолчанию.",
+            "uk": "More Fun Update. Новий профіль Material 3, «Вхідні» та листування зі світлою й темною темами. Сердечко після подвійного натискання летить у кнопку вподобання. Повноекранний космос у подяках із пасхалками й тилкайо. «Лаги» у смішнявках із фейковим вікном Android, вимкнені за замовчуванням. Округлий шрифт Nunito, менше розділювачів, виправлений пошук і кешування сторінок налаштувань. Основні функції завжди ввімкнені: видалення реклами, округлі картки, перемотування, дата, відновлення звуку, незмінна яскравість, папки та збереження видалених повідомлень. Прибрані фільтр хештегів, приховування кнопок відео й очищення вхідних. Виправлені кільця історій, лічильники, кнопки профілю й адмінка. Фіксація швидкості залишається вимкненою за замовчуванням.",
+            "en": "More Fun Update. New Material 3 profiles, inbox and conversations with light and dark themes. Double-tap hearts fly into the like button. Full-screen space credits with easter eggs and tilcayo. A lag prank with a fake Android dialog, off by default. Rounded Nunito font, fewer dividers, working settings search and cached settings pages. Core features are always on: ad removal, rounded video cards, seeking, dates, restored audio, fixed brightness, chat folders and recalled messages. Removed hashtag filtering, hidden video buttons and inbox cleanup. Fixed story rings, counters, profile actions and the admin button. Hold-speed locking stays off by default."
+          }
+        },
+        {
+          "version": "2.2.1",
+          "beta": false,
+          "base": {
+            "name": "TikTok 47.2.41",
+            "sha256": "4bcad2a15ac82da68d373629a9520f855781c3ec46f0e2937e605040285ba75c",
+            "size": 346017026,
+            "sources": [
+              {
+                "name": "margy.narez.xyz",
+                "url": "https://margy.narez.xyz/original/tiktok-47-2-41.apk",
+                "direct": true
+              }
+            ]
+          },
+          "patch": {
+            "url": "https://git.narez.xyz/narezany/MargyT/releases/download/v2.2.1/margyt-2.2.1.mpatch",
+            "sha256": "70fabfaee9ad567d4355e331a4ccaf71e2c0c55dcede931e8dc8ad49a8d8009f",
+            "size": 74855976
+          },
+          "result": {
+            "sha256": "b25ab5ea03417af3aa24a1adc446d17942d6bccc271df40aa60ac7d557ffe9fa",
+            "size": 396474350
+          },
+          "notes": {
+            "ru": "Fun Update. Рамки профиля: у поддержавших ангельское свечение, оно повторяет форму аватарки. У бегающих тилкайо 11 скинов, семь из них прислали вы, и значок тем, чей тилкайо попал в мод. Форму аватарок можно вращать: крутится только маска, кольцо историй и рамка вместе с ней. Удалённые чужие сообщения остаются видны, у даты флаг страны, значки разделены на «Мои» и «Получить», вернулась упрощённая лента.",
+            "uk": "Fun Update. Рамки профілю: у тих, хто підтримав, янгольське сяйво, воно повторює форму аватарки. У тилкайо, що бігають, 11 скінів, сім із них надіслали ви, і значок тим, чий тилкайо потрапив у мод. Форму аватарок можна обертати: крутиться лише маска, кільце історій і рамка разом із нею. Видалені чужі повідомлення залишаються видимими, біля дати прапор країни, значки поділено на «Мої» та «Отримати», повернулася спрощена стрічка.",
+            "en": "Fun Update. Profile frames: supporters get an angel's glow that follows the avatar's shape. The running tilcayo has 11 skins, seven of them sent in by you, and a badge for those whose tilcayo made it in. The avatar shape can turn: only the mask moves, with the story ring and the frame. Messages others take back stay readable, a country flag sits by the date, badges are split into mine and to get, and the simple feed is back."
+          }
+        },
+        {
+          "version": "2.2.0",
+          "beta": false,
+          "base": {
+            "name": "TikTok 47.2.41",
+            "sha256": "4bcad2a15ac82da68d373629a9520f855781c3ec46f0e2937e605040285ba75c",
+            "size": 346017026,
+            "sources": [
+              {
+                "name": "margy.narez.xyz",
+                "url": "https://margy.narez.xyz/original/tiktok-47-2-41.apk",
+                "direct": true
+              }
+            ]
+          },
+          "patch": {
+            "url": "https://git.narez.xyz/narezany/MargyT/releases/download/v2.2.0/margyt-2.2.0.mpatch",
+            "sha256": "e066277f2b7963d876eeabdf8facc4166bfab75668ef4a0f3165b8cbf1ebe71c",
+            "size": 73371200
+          },
+          "result": {
+            "sha256": "a86bffc86712514e60fac4feab3ec7f98fa8107f91419704c540e3b2786a35d4",
+            "size": 395158719
+          },
+          "notes": {
+            "ru": "Спонсор-блок: реклама, которую читают авторы, пропускается сама, а одинаковую мод узнаёт по звуку. Режим призрака, папки чатов, чистка «Входящих», удаление всех репостов, анимация набора текста и длинные комментарии. Мод тратит меньше батареи.",
+            "uk": "Спонсор-блок: реклама, яку читають автори, пропускається сама, а однакову мод упізнає за звуком. Режим привида, папки чатів, чистка «Вхідних», видалення всіх репостів, анімація набору тексту й довгі коментарі. Мод витрачає менше батареї.",
+            "en": "Sponsor block: adverts read out by authors are skipped, and the same advert is known again by its sound. Ghost mode, chat folders, a cleaner inbox, removing every repost, the typing animation and long comments. The mod uses less battery."
+          }
+        },
+        {
+          "version": "2.1.1",
+          "beta": false,
+          "base": {
+            "name": "TikTok 47.2.41",
+            "sha256": "4bcad2a15ac82da68d373629a9520f855781c3ec46f0e2937e605040285ba75c",
+            "size": 346017026,
+            "sources": [
+              {
+                "name": "margy.narez.xyz",
+                "url": "https://margy.narez.xyz/original/tiktok-47-2-41.apk",
+                "direct": true
+              }
+            ]
+          },
+          "patch": {
+            "url": "https://git.narez.xyz/narezany/MargyT/releases/download/v2.1.1/margyt-2.1.1.mpatch",
+            "sha256": "a258cff29162f9c629fc3c883d47c56a31be766e8d6bbaf1e3d2a4ecb69715c8",
+            "size": 73273560
+          },
+          "result": {
+            "sha256": "384f4e00e71c633250fd17c17e2c55dec80685d02964c6a89d395ed0d89bf6a4",
+            "size": 395060415
+          },
+          "notes": {
+            "ru": "Профили снова целые у всех: имена, аватарки и кнопка изменения на месте. Меньше лагов при листании, флаги больше не выключаются сами. Свои стили интерфейса в файлах .mtui и бегающие тилкайо, которых можно гладить и кормить.",
+            "uk": "Профілі знову цілі в усіх: імена, аватарки й кнопка редагування на місці. Менше лагів під час гортання, прапорці більше не вимикаються самі. Власні стилі інтерфейсу у файлах .mtui і тілкайо, яких можна гладити й годувати.",
+            "en": "Profiles are whole again for everyone: names, avatars and the edit button are back. Less stutter while scrolling, and flags no longer switch themselves off. Interface styles of your own in .mtui files, and tilcayos to pet and feed."
+          }
+        },
+        {
+          "version": "2.1.0",
+          "beta": false,
+          "base": {
+            "name": "TikTok 47.2.41",
+            "sha256": "4bcad2a15ac82da68d373629a9520f855781c3ec46f0e2937e605040285ba75c",
+            "size": 346017026,
+            "sources": [
+              {
+                "name": "margy.narez.xyz",
+                "url": "https://margy.narez.xyz/original/tiktok-47-2-41.apk",
+                "direct": true
+              }
+            ]
+          },
+          "patch": {
+            "url": "https://git.narez.xyz/narezany/MargyT/releases/download/v2.1.0/margyt-2.1.0.mpatch",
+            "sha256": "ecccc1b94b3c4d431feee539781c13c58079709d9bcb6cb62ee29e7d10a29c26",
+            "size": 73183572
+          },
+          "result": {
+            "sha256": "207d5a2cbfec364dccb79542cda722e05242804539a57189ec4efff330c6ff13",
+            "size": 394966132
+          },
+          "notes": {
+            "ru": "Настройки с картинками и на страницах. Новый профиль включается у всех, даже если TikTok держит аккаунт на старом. Жидкое стекло и Fluent, AMOLED, своя иконка, пометки профилей и закрыты четыре утечки памяти.",
+            "uk": "Налаштування з картинками і на сторінках. Новий профіль вмикається в усіх, навіть якщо TikTok тримає акаунт на старому. Рідке скло і Fluent, AMOLED, своя іконка, позначки профілів і закрито чотири витоки пам'яті.",
+            "en": "Settings with pictures, in pages. The new profile turns on for everyone, even where TikTok keeps the account on the old one. Liquid glass and Fluent, AMOLED, your own icon, profile marks and four memory leaks closed."
+          }
+        },
+        {
+          "version": "2.0.5",
+          "beta": false,
+          "base": {
+            "name": "TikTok 47.2.41",
+            "sha256": "4bcad2a15ac82da68d373629a9520f855781c3ec46f0e2937e605040285ba75c",
+            "size": 346017026,
+            "sources": [
+              {
+                "name": "margy.narez.xyz",
+                "url": "https://margy.narez.xyz/original/tiktok-47-2-41.apk",
+                "direct": true
+              }
+            ]
+          },
+          "patch": {
+            "url": "https://git.narez.xyz/narezany/MargyT/releases/download/v2.0.5/margyt-2.0.5.mpatch",
+            "sha256": "b200084e75ca80633f37c416eca44f916a8416724c4fccd832c584685329b48d",
+            "size": 71795912
+          },
+          "result": {
+            "sha256": "f0d4e8e462daaad2ceb51f7d867dd1260f96cda84cc8c8544b5140ec9e6f6f51",
+            "size": 395031582
+          },
+          "notes": {
+            "ru": "Меньше подлагов: мод больше не обходит экран перед каждым кадром. Убран «скрытый режим» с чёрным окном в недавних. Отчёт о лагах называет плагин, который тормозит.",
+            "uk": "Менше підлагів: мод більше не обходить екран перед кожним кадром. Прибрано «прихований режим» із чорним вікном у недавніх. Звіт про лаги називає плагін, який гальмує.",
+            "en": "Less stutter: the mod no longer goes over the screen before every frame. No more blacked-out window in recents. A lag report names the plugin that is holding the app up."
+          }
+        }
+      ]
+    },
+    {
+      "id": "margyt-lite",
+      "name": "TikTok Pulse Lite",
+      "icon": "margyt-lite",
+      "package": "com.zhiliaoapp.musically.go",
+      "about": {
+        "ru": "Лёгкий TikTok Pulse на TikTok Lite: подмена региона, тема и акцент, значки.",
+        "uk": "Легкий TikTok Pulse на TikTok Lite: підміна регіону, тема й акцент, значки.",
+        "en": "A light TikTok Pulse for TikTok Lite: a region of your choice, theme and accent, badges."
+      },
+      "releases": [
+        {
+          "version": "0.1",
+          "beta": false,
+          "base": {
+            "name": "TikTok Lite 47.1.4",
+            "sha256": "634c596e9f2c54b4e77600d4d1bdd96f1d0adad8bb661476a9df7cd21d3c6057",
+            "size": 90464759,
+            "sources": [
+              {
+                "name": "margy.narez.xyz",
+                "url": "https://margy.narez.xyz/original/tiktok-lite-47-1-4.apk",
+                "direct": true
+              }
+            ]
+          },
+          "patch": {
+            "url": "https://git.narez.xyz/narezany/MargyT/releases/download/lite-v0.1/margyt-lite-0.1.mpatch",
+            "sha256": "73dfad5b880930720d0486ba4620d1e6c3ab3ae6a4c2802fe641519496a80646",
+            "size": 32509991
+          },
+          "result": {
+            "sha256": "e49672e4873c94e61124550dc022f9b3143bca92fdcbfb9efae4c9dbc4e94c94",
+            "size": 121579916
+          },
+          "notes": {
+            "ru": "Первая бета. Подмена региона, тема по цветам телефона, акцент, значки.",
+            "uk": "Перша бета. Підміна регіону, тема за кольорами телефона, акцент, значки.",
+            "en": "The first beta. A region of your choice, a theme in the phone's colours, an accent, badges."
+          }
+        }
+      ]
+    },
+    {
+      "id": "margyc",
+      "name": "MargyC",
+      "icon": "margyc",
+      "package": "cat.narezany.claude",
+      "own_package": true,
+      "about": {
+        "ru": "Мод на приложение Claude: русский интерфейс, свои темы и обои, Clawd у поля ввода, мем-модели и свои моды. Ставится отдельным приложением рядом с оригиналом, вход по почте.",
+        "uk": "Мод на застосунок Claude: свої теми й шпалери, Clawd біля поля введення, мем-моделі та свої моди. Ставиться окремим застосунком поруч з оригіналом, вхід за поштою.",
+        "en": "A mod of the Claude app: your own themes and wallpapers, Clawd by the message box, meme models and mods of your own. Installs as a separate app beside the original; sign in by e-mail."
+      },
+      "releases": [],
+      "apks": [
+        {
+          "version": "1.3.1",
+          "beta": false,
+          "apk": {
+            "url": "https://github.com/narezy/MargyC/raw/69d62f2e9631ee8f9b9c14daf1d56e864dd35c7b/MargyC.apk",
+            "sha256": "9639ce98e2dcb7d4473f3117c678a4da4bb08b71e31f56f35180166933b356b0",
+            "size": 30800540
+          },
+          "notes": {
+            "ru": "Исправлен вылет после входа в аккаунт. Обои в чате, выбор иконки, виджет и мини-игра с Clawd, поиск в чате, статистика, режим стримера.",
+            "uk": "Виправлено виліт після входу в акаунт. Шпалери в чаті, вибір іконки, віджет і мінігра з Clawd, пошук у чаті, статистика, режим стримера.",
+            "en": "No more crash after signing in. Chat wallpapers, a choice of icon, a Clawd widget and mini-game, search in a chat, statistics, streamer mode."
+          }
+        }
+      ]
+    }
+  ]
+}

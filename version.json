@@ -1,0 +1,9 @@
+{
+  "_comment": "What the app checks to know whether it is out of date. It reads this from the project GitHub repository at startup and every five minutes.",
+  "version": "1.0.0",
+  "title": "FIRST RELEASE",
+  "url": "https://github.com/vioy5536-blip/TikTok-Pulse/releases/download/v1.0.0/TikTok-Pulse.apk",
+  "notes": "The first public TikTok Pulse release, built on TikTok 47.2.41. Region selection, an ad-free feed, downloads without a watermark, sound for muted tracks, palette and accent, badges and avatar frames, quick settings on a long press of Home, the video info window, .mtp plugins, updates from GitHub. Fixed inbox folders, offline videos and streak keeping.",
+  "notes_ru": "Первый публичный релиз TikTok Pulse на базе TikTok 47.2.41. Выбор региона, лента без рекламы, скачивание без водяного знака, звук у отключённых треков, палитра и акцент, значки и рамки аватарок, быстрые настройки по долгому нажатию на «Главную», окно «Инфо о видео», плагины .mtp, обновления с GitHub. Исправлены папки входящих, офлайн-видео и автопродление серий.",
+  "notes_uk": "Перший публічний реліз TikTok Pulse на базі TikTok 47.2.41. Вибір регіону, стрічка без реклами, завантаження без водяного знака, звук у вимкнених треків, палітра й акцент, значки та рамки аватарок, швидкі налаштування довгим натисканням на «Головну», вікно «Інфо про відео», плагіни .mtp, оновлення з GitHub. Виправлено теки вхідних, офлайн-відео й автоподовження серій."
+}
