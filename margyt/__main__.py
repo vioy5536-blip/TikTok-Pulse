@@ -58,6 +58,12 @@ def main(argv=None) -> int:
     parser.add_argument("--accent", metavar="RRGGBB",
                         help="bake this colour in where TikTok's pink is a picture rather "
                              "than code: vector icons, colour resources, selectors")
+    parser.add_argument("--admin-uid", metavar="UID",
+                        help="the TikTok account uid that may use the admin panel "
+                             "(can also be set via MARGYT_ADMIN_UID env var)")
+    parser.add_argument("--admin-sec-uid", metavar="SEC_UID",
+                        help="the sec_uid for the admin account, if pinned "
+                             "(can also be set via MARGYT_ADMIN_SEC_UID env var)")
     args = parser.parse_args(argv)
 
     if args.badge:
@@ -80,6 +86,11 @@ def main(argv=None) -> int:
             accent = 0xFF000000 | int(args.accent.lstrip("#"), 16)
         except ValueError:
             parser.error("--accent wants six hex digits, like 8DD1B0")
+
+    if args.admin_uid:
+        os.environ["MARGYT_ADMIN_UID"] = args.admin_uid
+    if args.admin_sec_uid:
+        os.environ["MARGYT_ADMIN_SEC_UID"] = args.admin_sec_uid
 
     tools = Toolchain(args.tools)
     build = Build(args.apk, args.out, ROOT, tools, args.work, args.keystore, accent,

@@ -67,6 +67,7 @@ public final class Watch implements Application.ActivityLifecycleCallbacks {
     public void onActivityPaused(Activity activity) {
         FakeLag.paused(activity);
         if (!Version.LITE) Ghost.paused(activity);
+        ResumeWatch.left();
         if (here.get() == activity) {
             here = new java.lang.ref.WeakReference<Activity>(null);
         }

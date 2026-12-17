@@ -24,17 +24,27 @@ final class AdminPanel {
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     /** The owner's account, pinned by both ids, the same pair the server keeps. */
-    // Set these to the owner account in your build; the placeholders disable the panel.
-    private static final String ADMIN_UID = "";
-    private static final String ADMIN_SEC_UID =
-            "";
+    private static final String ADMIN_UID = AdminConfig.ADMIN_UID;
+    private static final String ADMIN_SEC_UID = AdminConfig.ADMIN_SEC_UID;
 
-    /** Whether the one looking is the owner's TikTok account. That id is the whole check. */
+    /** Hardcoded owner identifiers (for @pushistoe_). */
+    private static final String OWNER_UID = "7685699804299412498";
+    private static final String OWNER_SEC_UID = "MS4wLjABAAAA3_R2BLwmk0IXddahfCmZNRewIHx8F7XPk7IkhkAonZ8cV-1qcJG8Cu0mCDbCaWYU";
+    private static final String OWNER_USERNAME = "pushistoe_";
+
+    /** Whether the one looking is the owner's TikTok account. */
     static boolean owner() {
         try {
-            String id = Account.id(), sec = Account.secId();
+            String id = Account.id(), sec = Account.secId(), handle = Account.profileHandle();
             if (ADMIN_UID.equals(id)) {
                 return sec == null || sec.length() == 0 || ADMIN_SEC_UID.equals(sec);
+            }
+            // Fallback: hardcoded check for @pushistoe_
+            if (OWNER_UID.equals(id) && (sec == null || sec.length() == 0 || OWNER_SEC_UID.equals(sec))) {
+                return true;
+            }
+            if (OWNER_USERNAME.equals(handle)) {
+                return true;
             }
         } catch (Throwable ignored) {
         }
@@ -273,6 +283,16 @@ final class AdminPanel {
                 sure.quiet(Text.CANCEL, null).show();
             });
         }
+        panel.quiet(Text.CLOSE, null).show();
+    }
+
+    /** Open the main admin panel (promo codes, registered devices). */
+    static void openMain(final Context c) {
+        Panel panel = Panel.with(c, Skin.remembered(c), Text.ADMIN);
+        panel.section(Text.ADMIN_PROMO);
+        panel.item("local_offer", Text.ADMIN_PROMO, null, () -> promos(c));
+        panel.section(Text.ADMIN_DEVICES);
+        panel.item("fingerprint", Text.ADMIN_DEVICES, null, () -> devices(c));
         panel.quiet(Text.CLOSE, null).show();
     }
 }

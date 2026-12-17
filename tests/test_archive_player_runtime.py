@@ -23,7 +23,8 @@ class ArchivePlayerTest(unittest.TestCase):
  'cat/narezany/margyt/Text.java':'package cat.narezany.margyt;class Text{static String SPEED_RANGE="",PLAYER_NOT_READY="",CUSTOM_SPEED="",PLAYER_SPEED="",APPLY="",CLOSE="";}',
  'cat/narezany/margyt/Skin.java':'package cat.narezany.margyt;class Skin{static Skin remembered(android.content.Context c){return new Skin();}}',
  'cat/narezany/margyt/ModDialog.java':'package cat.narezany.margyt;class ModDialog{interface Choice{void on(Object d,int i);}static class Builder{Builder(android.content.Context c){}Builder setItems(String[] s,Choice ch){return this;}void show(){}}}',
- 'cat/narezany/margyt/Panel.java':'package cat.narezany.margyt;class Panel{static Panel with(android.content.Context c,Skin s,String t){return new Panel();}android.widget.EditText field(String s){return new android.widget.EditText();}Panel primaryKeepOpen(String s,Runnable r){return this;}Panel quiet(String s,Runnable r){return this;}void show(){}void close(){}}'
+ 'cat/narezany/margyt/Panel.java':'package cat.narezany.margyt;class Panel{static Panel with(android.content.Context c,Skin s,String t){return new Panel();}android.widget.EditText field(String s){return new android.widget.EditText();}Panel primaryKeepOpen(String s,Runnable r){return this;}Panel quiet(String s,Runnable r){return this;}void show(){}void close(){}}',
+ 'cat/narezany/margyt/ResumeWatch.java':'package cat.narezany.margyt;class ResumeWatch{static void accountChanged(){}}'
   })
   for name in ['NativeRead','PlayerTools']:sources['cat/narezany/margyt/'+name+'.java']=(ROOT/'inject/java/cat/narezany/margyt'/(name+'.java')).read_text(encoding='utf-8')
   sources['cat/narezany/margyt/Test.java']=HARNESS

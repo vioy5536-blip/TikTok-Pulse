@@ -176,6 +176,7 @@ public class SettingsActivity extends Activity {
             new Shelf(7, "notifications", "notifications", Text.NOTIFICATIONS, Text.PAGE_NOTIFICATIONS_NOTE, Text.NOTIFICATIONS),
             new Shelf(8, "rubble", "open_with", Text.FUN_RUBBLE, Text.PAGE_RUBBLE_NOTE, Text.FUN_RUBBLE),
             new Shelf(8, "tilcayo", "animation", Text.FUN_TILCAYO_RUN, Text.PAGE_TILCAYO_NOTE, Text.FUN_TILCAYO_RUN),
+            new Shelf(8, "seriychik", "favorite_border", Text.FUN_SERIYCHIK, Text.PAGE_SERIYCHIK_NOTE, Text.FUN_SERIYCHIK),
             new Shelf(8, "screamers", "animation", Text.FUN_SCREAMERS, Text.PAGE_SCREAMERS_NOTE, Text.FUN_SCREAMERS),
             new Shelf(8, "avariyka", "notifications", Text.FUN_AVARIYKA, Text.PAGE_AVARIYKA_NOTE, Text.FUN_AVARIYKA),
             new Shelf(8, "lag", "bug_report", Text.FUN_LAG, "", Text.FUN_LAG),
@@ -190,6 +191,10 @@ public class SettingsActivity extends Activity {
             if (one.group != group) continue;
             if (Version.LITE) { boolean any = false; for (String section : one.sections) any |= inLite(section); if (!any) continue; }
             out.add(one);
+        }
+        // Add admin panel shelf for owner in Profile group (2)
+        if (group == 2 && AdminPanel.owner()) {
+            out.add(0, new Shelf(2, "admin", "security", Text.ADMIN, Text.ADMIN_NOTE, Text.ADMIN));
         }
         return out;
     }
@@ -934,6 +939,8 @@ public class SettingsActivity extends Activity {
             Flags.set(Flags.KEY_SPEED_LOCK, on);
             speedArt.set(PlayerTools.speed(), on);
         }));
+        video.addView(liveToggleRow("play_circle", Text.RESUME, ResumeWatch.enabled(), on -> ResumeWatch.set(on)));
+        video.addView(quiet(Text.RESUME_NOTE));
 
         column.addView(wrap(video));
 
@@ -1196,6 +1203,9 @@ public class SettingsActivity extends Activity {
         runway.addView(line());
         runway.addView(labeled(Text.TILCAYO_SKINS, tilcayoSkins()));
         column.addView(wrap(runway));
+
+        column.addView(section(Text.FUN_SERIYCHIK));
+        column.addView(wrap(seriychikCard()));
 
         column.addView(section(Text.FUN_AVARIYKA));
         LinearLayout avariyka = card();
@@ -3160,7 +3170,7 @@ public class SettingsActivity extends Activity {
             if (id.equals(worn)) back.setStroke(dp(2), Accent.colour());
             tile.setBackground(back);
             android.widget.ImageView picture = new android.widget.ImageView(this);
-            picture.setImageBitmap(TilcayoRun.picture(this, id));
+            picture.setImageBitmap(TilcayoRun.preview(this, id));
             picture.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
             if (locked) picture.setAlpha(0.35f);
             tile.addView(picture, new LinearLayout.LayoutParams(dp(76), dp(80)));
@@ -3183,12 +3193,131 @@ public class SettingsActivity extends Activity {
                     Toast.makeText(this, Text.TILCAYO_SKIN_LOCKED, Toast.LENGTH_LONG).show();
                     return;
                 }
+                if (TilcayoRun.CUSTOM.equals(id)) {
+                    pickTilcayo();
+                    return;
+                }
                 TilcayoRun.setSkin(this, id);
                 fillTilcayoSkins(strip);
             });
             LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(dp(112), LinearLayout.LayoutParams.WRAP_CONTENT);
             place.setMarginEnd(dp(10));
             strip.addView(tile, place);
+        }
+    }
+
+    private static final int PICK_TILCAYO = 0x4D54; // "MT"
+
+    private void pickTilcayo() {
+        try {
+            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.setType("image/*");
+            startActivityForResult(intent, PICK_TILCAYO);
+        } catch (Throwable error) {
+            Screen.say(Text.TILCAYO_SKIN_PICK_FAILED);
+        }
+    }
+
+    /** The streak pet: a large preview in the theme, the mode, and the manuls to choose from. */
+    private View seriychikCard() {
+        LinearLayout card = card();
+        // This screen is where the manul is picked, so show it here whether or
+        // not the pet is worn in chat. The chat picture below only wears it in
+        // pulse mode; on its own it left the menu with no manul in standard mode.
+        android.widget.ImageView manul = new android.widget.ImageView(this);
+        manul.setImageBitmap(Seriychik.menuPicture(this));
+        manul.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+        card.addView(manul, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(132)));
+        // the same conversation the streak page draws, wearing the chosen manul
+        SettingsArt.Chat preview = new SettingsArt.Chat(this, skin);
+        boolean pulse = Seriychik.isPulse(this);
+        preview.state(pulse, pulse ? Seriychik.menuPicture(this) : null);
+        card.addView(preview);
+        card.addView(labeled(Text.SERIYCHIK_MODE, segmented(
+                new String[]{Text.SERIYCHIK_STANDARD, Text.SERIYCHIK_PULSE}, pulse ? 1 : 0, index -> {
+                    Seriychik.setMode(this, index == 1 ? Seriychik.MODE_PULSE : Seriychik.MODE_STANDARD);
+                    markChanged();
+                    rebuild();
+                })));
+        card.addView(line());
+        card.addView(seriychikTiles());
+        card.addView(quiet(Seriychik.describe(this)));
+        return card;
+    }
+
+    private View seriychikTiles() {
+        android.widget.HorizontalScrollView scroll = new android.widget.HorizontalScrollView(this);
+        scroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout strip = new LinearLayout(this);
+        strip.setOrientation(LinearLayout.HORIZONTAL);
+        strip.setPadding(edge(), dp(8), edge(), dp(14));
+        scroll.addView(strip);
+        fillSeriychikTiles(strip);
+        return scroll;
+    }
+
+    private void fillSeriychikTiles(LinearLayout strip) {
+        strip.removeAllViews();
+        String worn = Seriychik.preset(this);
+        boolean supporter = Mine.holds(Tester.SUPPORTER);
+        String[] ids = {Seriychik.MANUL, Seriychik.GOLD, Seriychik.NEWYEAR, Seriychik.CUSTOM};
+        String[] names = {Text.SERIYCHIK_MANUL, Text.SERIYCHIK_GOLD,
+                Text.SERIYCHIK_NEWYEAR, Text.SERIYCHIK_CUSTOM};
+        for (int i = 0; i < ids.length; i++) {
+            final String id = ids[i];
+            boolean locked = Seriychik.GOLD.equals(id) && !supporter;
+            LinearLayout tile = new LinearLayout(this);
+            tile.setOrientation(LinearLayout.VERTICAL);
+            tile.setGravity(Gravity.CENTER_HORIZONTAL);
+            tile.setPadding(dp(10), dp(10), dp(10), dp(10));
+            GradientDrawable back = new GradientDrawable();
+            back.setCornerRadius(dp(20));
+            back.setColor(Expressive.mix(skin.card, Accent.colour(), id.equals(worn) ? 0.22f : 0.06f));
+            if (id.equals(worn)) back.setStroke(dp(2), Accent.colour());
+            tile.setBackground(back);
+            android.widget.ImageView picture = new android.widget.ImageView(this);
+            picture.setImageBitmap(Seriychik.previewFor(this, id));
+            picture.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+            if (locked) picture.setAlpha(0.35f);
+            tile.addView(picture, new LinearLayout.LayoutParams(dp(76), dp(80)));
+            TextView name = new TextView(this);
+            name.setText(names[i] + (locked ? " 🔒" : ""));
+            name.setTextColor(skin.text);
+            name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            name.setGravity(Gravity.CENTER);
+            tile.addView(name);
+            tile.setOnClickListener(v -> {
+                if (locked) {
+                    Toast.makeText(this, Text.SERIYCHIK_LOCKED, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                if (Seriychik.CUSTOM.equals(id)) {
+                    pickSeriychik();
+                    return;
+                }
+                Seriychik.setPreset(this, id);
+                markChanged();
+                rebuild();
+            });
+            LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(dp(112), LinearLayout.LayoutParams.WRAP_CONTENT);
+            place.setMarginEnd(dp(10));
+            strip.addView(tile, place);
+        }
+    }
+
+    private static final int PICK_SERIYCHIK = 0x4D53; // "MS"
+
+    private void pickSeriychik() {
+        try {
+            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.setType("image/*");
+            startActivityForResult(intent, PICK_SERIYCHIK);
+        } catch (Throwable error) {
+            Screen.say(Text.SERIYCHIK_PICK_FAILED);
         }
     }
 
@@ -3350,21 +3479,6 @@ public class SettingsActivity extends Activity {
             View tile = iconTile(which, frames, named);
             if (which.equals(Launcher.chosen())) chosen = tile;
             strip.addView(tile);
-        }
-        // the icons from before 2.1.0, only for whoever had the mod then
-        if (Launcher.legacyOffered()) {
-            TextView legacy = new TextView(this);
-            legacy.setText(Text.ICON_LEGACY);
-            legacy.setTextColor(accentInk());
-            M3Type.titleSmall(legacy);
-            legacy.setGravity(Gravity.CENTER);
-            legacy.setPadding(dp(14), 0, dp(6), dp(22));
-            strip.addView(legacy, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            for (String which : Launcher.LEGACY) {
-                View tile = iconTile(which, frames, named);
-                if (which.equals(Launcher.chosen())) chosen = tile;
-                strip.addView(tile);
-            }
         }
         android.widget.HorizontalScrollView scroll = carousel(strip);
         box.addView(scroll);
@@ -3937,8 +4051,8 @@ public class SettingsActivity extends Activity {
         // the author and the licence live here as well: the licence asks that
         // a fork keep this line and the card that asks for support, rather
         // than moving the name into print nobody reads
-        // a named update reads "TikTok Pulse Fun Update (2.2.1)": a name is easier to remember than numbers
-        String mod = Version.NAME.length() > 0 ? Version.NAME + " (" + Version.MOD + ")" : Version.MOD;
+        // a named update reads "TikTok Pulse v1.1.0 — New Year Pre-Release": a name is easier to remember than numbers
+        String mod = Version.NAME.length() > 0 ? "v" + Version.MOD + " — " + Version.NAME : "v" + Version.MOD;
         view.setText((Version.LITE ? "TikTok Pulse Lite " : "TikTok Pulse ") + mod
                 + (Version.LITE ? " beta  ·  TikTok Lite " : "  ·  TikTok ") + Version.TIKTOK
                 + "\n" + Text.MADE_BY);
@@ -4232,6 +4346,32 @@ public class SettingsActivity extends Activity {
             CustomIcon.offer(this, source);
             return;
         }
+        if (request == PICK_TILCAYO) {
+            final Uri from = source;
+            Net.away("tilcayo picture", () -> {
+                final boolean done = TilcayoRun.take(this, from);
+                runOnUiThread(() -> {
+                    if (isFinishing()) return;
+                    Screen.say(done ? Text.TILCAYO_SKIN_SAVED : Text.TILCAYO_SKIN_PICK_FAILED);
+                    if (done) markChanged();
+                    rebuild();
+                });
+            });
+            return;
+        }
+        if (request == PICK_SERIYCHIK) {
+            final Uri from = source;
+            Net.away("seriychik picture", () -> {
+                final boolean done = Seriychik.take(this, from);
+                runOnUiThread(() -> {
+                    if (isFinishing()) return;
+                    Screen.say(done ? Text.SERIYCHIK_SAVED : Text.SERIYCHIK_PICK_FAILED);
+                    if (done) markChanged();
+                    rebuild();
+                });
+            });
+            return;
+        }
         if (request != PICK_PLUGIN) return;
         reviewPlugin(source);
     }
@@ -4310,19 +4450,21 @@ public class SettingsActivity extends Activity {
      */
     private View space() {
         java.util.List<ThanksSpace.Person> people = new java.util.ArrayList<>();
-        people.add(new ThanksSpace.Person("@pyshistoe", Text.THANKS_OWNER, ThanksSpace.EGG_TILCAYO, this::ownerLinks));
-        people.add(new ThanksSpace.Person("Claude Opus 5.5", Text.THANKS_CLAUDE, ThanksSpace.EGG_CONSTELLATION, null));
+        people.add(new ThanksSpace.Person("@pyshistoe", Text.THANKS_OWNER, ThanksSpace.EGG_TILCAYO,
+                this::ownerLinks,
+                () -> { if (AdminPanel.owner()) AdminPanel.openMain(this); }));
+        people.add(new ThanksSpace.Person("Gemini 4 Neon", Text.THANKS_CLAUDE, ThanksSpace.EGG_GEMINI, null));
         people.add(new ThanksSpace.Person("someone's mf", Text.THANKS_TTCUZ, ThanksSpace.EGG_SCATTER, () -> open(TTCUZ)));
         people.add(new ThanksSpace.Person("@saintcursed", Local.of("Автор LotusTok: призрак, папки, редактор интерфейса, анимация набора и другое"),
                 ThanksSpace.EGG_LOTUS, () -> open(LOTUSTOK)));
         people.add(new ThanksSpace.Person("TT Extras", Local.of("Плагин для TikTok Pulse: из него призрак и длинные комментарии"),
                 ThanksSpace.EGG_GHOST, null));
-        people.add(new ThanksSpace.Person("санек :3 (санечек)", Local.of("Часть дизайна TikTok Pulse"), ThanksSpace.EGG_HEART, () -> open(SANEK)));
+        people.add(new ThanksSpace.Person("гусь", Local.of("Дал большую часть идей и внёс большой вклад в разработку"),
+                ThanksSpace.EGG_HEART, () -> open("https://t.me/Kartisgo")));
+        people.add(new ThanksSpace.Person("@narezany", Local.of("Автор TikTok Margyt, на базе которого построен TikTok Pulse"),
+                ThanksSpace.EGG_CONSTELLATION, () -> open(BASE_PROJECT)));
         java.util.List<ThanksSpace.Planet> planets = new java.util.ArrayList<>();
-        planets.add(new ThanksSpace.Planet(Text.YOOMONEY, 0xFF8B5CF6, () -> open(YOOMONEY)));
-        planets.add(new ThanksSpace.Planet(Text.BOOSTY, 0xFFF97316, () -> open(BOOSTY)));
-        planets.add(new ThanksSpace.Planet(Text.FUNPAY, 0xFF38BDF8, () -> open(FUNPAY)));
-        planets.add(new ThanksSpace.Planet(Text.STARS, 0xFFFACC15, () -> open(STARS)));
+        planets.add(new ThanksSpace.Planet(Text.FUNPAY, 0xFF38BDF8, () -> open("https://share.google/OUlpLwgjuIVvdL7ii")));
         return new ThanksSpace(this, people, planets,
                 Local.of("нажми на имя · зажми, чтобы открыть ссылку"), Text.DONATE);
     }
@@ -4365,10 +4507,17 @@ public class SettingsActivity extends Activity {
     /** Where @pyshistoe is: the two places, so it asks which. */
     private void ownerLinks() {
         try {
+            java.util.List<CharSequence> items = new java.util.ArrayList<>();
+            items.add("Telegram");
+            items.add("TikTok");
+            if (AdminPanel.owner()) items.add(Text.ADMIN);
             new ModDialog.Builder(this, skin)
                     .setTitle("@pyshistoe")
-                    .setItems(new CharSequence[]{"Telegram", "TikTok"}, (dialog, which) ->
-                            open(which == 0 ? OWNER_TELEGRAM : OWNER_TIKTOK))
+                    .setItems(items.toArray(new CharSequence[0]), (dialog, which) -> {
+                        if (which == 0) open(OWNER_TELEGRAM);
+                        else if (which == 1) open(OWNER_TIKTOK);
+                        else AdminPanel.openMain(this);
+                    })
                     .setNegativeButton(Text.CANCEL, null)
                     .show();
         } catch (Throwable error) {

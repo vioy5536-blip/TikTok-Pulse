@@ -27,10 +27,17 @@ final class BottomChrome {
         // the mod's own bar has put the backing away on purpose
         if (NavBar.wears(view)) return;
         if (rail.get() != view) { restore(); rail = new WeakReference<View>(view); }
+        // Liquid glass: never install or keep a black backing under the bar,
+        // so the video shows through when scrolling under the navigation strip.
+        if (Design.glass()) {
+            view.setBackgroundDrawable(null);
+            backing = null; shield = null; original = null;
+            return;
+        }
         if (backing != null && view.getBackground() == backing) {if(shield!=null){if(shield.getAlpha()!=255)shield.setAlpha(255);if(shield.getColor()!=Color.BLACK)shield.setColor(Color.BLACK);if(shield.getColorFilter()!=null)shield.clearColorFilter();}return;}
         // Retain native styling above the backing, including future background changes.
         original = view.getBackground();
-        shield=new ColorDrawable(Color.BLACK);
+        shield = new ColorDrawable(Color.BLACK);
         backing = original == null ? shield
                 : new LayerDrawable(new Drawable[] {shield, original});
         view.setBackgroundDrawable(backing);
@@ -42,4 +49,7 @@ final class BottomChrome {
         rail = new WeakReference<View>(null);
         original = null; backing = null;shield=null;
     }
+
+    /** Снять чёрную подложку при переключении стиля оформления. */
+    static void styleChanged() { restore(); }
 }

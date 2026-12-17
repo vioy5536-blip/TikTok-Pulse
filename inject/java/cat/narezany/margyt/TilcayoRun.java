@@ -10,6 +10,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.MotionEvent;
@@ -46,11 +47,12 @@ final class TilcayoRun {
     static final String KEY = "fun_tilcayo_run";
     static final String SKIN_KEY = "fun_tilcayo_skin";
     /** The skins (assets/manul_run*.png); gold only for those who supported TikTok Pulse. */
-    static final String[] SKINS = {"classic", "gold"};
+    static final String[] SKINS = {"classic", "gold", "newyear", "custom"};
     /** Who made each skin, "" for nobody in particular; shown under it in the settings. */
-    static final String[] AUTHORS = {"", ""};
+    static final String[] AUTHORS = {"", "", "", ""};
     /** Where the cheeks are in each picture, as parts of its width (left, right) and height. */
     private static final float[][] CHEEKS = {
+            {0.53f, 0.85f, 0.30f}, {0.53f, 0.85f, 0.30f},
             {0.53f, 0.85f, 0.30f}, {0.53f, 0.85f, 0.30f}};
 
     static float[] cheeks() {
@@ -59,6 +61,8 @@ final class TilcayoRun {
         return CHEEKS[0];
     }
     static final String GOLD = "gold";
+    static final String NEWYEAR = "newyear";
+    static final String CUSTOM = "custom";
     private static final int TAG = 0x7e0c033e;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static volatile Bitmap sprite;
@@ -128,12 +132,25 @@ final class TilcayoRun {
     static void setSkin(Context context, String skin) {
         SharedPreferences prefs = prefs(context);
         if (prefs != null) prefs.edit().putString(SKIN_KEY, skin).apply();
+        forget();
     }
 
     private static volatile String spriteSkin;
+    private static volatile long spriteStamp;
+
+    /** A new skin picks up its own picture at the next frame. */
+    private static void forget() {
+        sprite = null;
+        spriteSkin = null;
+        spriteStamp = 0L;
+    }
 
     /** The picture of a skin, once: a screaming manul cut out of its background. */
     static Bitmap picture(Context context, String skin) {
+        if (CUSTOM.equals(skin)) {
+            Context base = context != null ? context : Margy.context();
+            return base == null ? null : ManulSkin.read(ManulSkin.file(base));
+        }
         String file = "classic".equals(skin) ? "margyt/manul_run.png" : "margyt/manul_run_" + skin + ".png";
         try (java.io.InputStream in = context.getAssets().open(file)) {
             return BitmapFactory.decodeStream(in);
@@ -143,15 +160,34 @@ final class TilcayoRun {
         }
     }
 
+    /** A settings tile's picture: a custom file that is gone shows the classic manul. */
+    static Bitmap preview(Context context, String skin) {
+        Bitmap made = picture(context, skin);
+        if (made == null && !"classic".equals(skin)) made = picture(context, "classic");
+        return made;
+    }
+
+    /** Take the picture from the picker and wear it; a bad file keeps the old skin. */
+    static boolean take(Context context, Uri source) {
+        Context base = context != null ? context : Margy.context();
+        if (base == null || source == null) return false;
+        if (!ManulSkin.take(base, source, ManulSkin.file(base))) return false;
+        setSkin(base, CUSTOM);
+        return true;
+    }
+
     /** The picture of the skin worn now; the cats on screen pick up a change at their next frame. */
     static Bitmap sprite(Context context) {
         String skin = skin(context);
+        long stamp = 0L;
+        if (CUSTOM.equals(skin) && context != null) stamp = ManulSkin.stamp(ManulSkin.file(context));
         Bitmap known = sprite;
-        if (known != null && skin.equals(spriteSkin)) return known;
+        if (known != null && skin.equals(spriteSkin) && stamp == spriteStamp) return known;
         known = picture(context, skin);
         if (known == null && !"classic".equals(skin)) known = picture(context, "classic");
         sprite = known;
         spriteSkin = skin;
+        spriteStamp = stamp;
         return known;
     }
 

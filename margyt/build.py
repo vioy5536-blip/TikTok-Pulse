@@ -234,6 +234,7 @@ class Build:
         self.write_icons()
         self.write_brand()
         self.write_version(manifest_module.version_name(manifest), self.test)
+        self.write_admin_config()
         self.find_anchors(apk)
         self.write_theme(arsc)
         self.write_shots(manifest)
@@ -566,6 +567,42 @@ class Build:
         self.detail("TikTok Pulse %s%s%s on TikTok %s%s"
                     % ("Lite " if self.lite else "", mod, " «%s»" % name if name else "", tiktok, ", a test build" if test else ""))
 
+    def write_admin_config(self) -> None:
+        """Write AdminConfig.java with the admin account IDs.
+
+        The admin panel in the client only shows for the account(s) listed here.
+        These come from the MARGYT_ADMIN_UID and MARGYT_ADMIN_SEC_UID environment
+        variables (comma-separated for multiple admins). The server uses the same
+        values via ADMIN_UIDS and ADMIN_SEC_UIDS.
+        """
+        admin_uid = os.environ.get("MARGYT_ADMIN_UID", "").strip()
+        admin_sec_uid = os.environ.get("MARGYT_ADMIN_SEC_UID", "").strip()
+
+        out = os.path.join(self.root, "inject", "java", "cat", "narezany", "margyt",
+                           "AdminConfig.java")
+        with open(out, "w", encoding="utf-8") as handle:
+            handle.write(
+                "package cat.narezany.margyt;\n\n"
+                "/**\n"
+                " * Written by the build. Do not edit: every build overwrites it.\n"
+                " *\n"
+                " * The TikTok account(s) that may use the admin panel inside the app.\n"
+                " * Set MARGYT_ADMIN_UID (and optionally MARGYT_ADMIN_SEC_UID) at build time.\n"
+                " * The server uses the same pair via ADMIN_UIDS and ADMIN_SEC_UIDS.\n"
+                " */\n"
+                "final class AdminConfig {\n\n"
+                "    private AdminConfig() {}\n\n"
+                "    /** The owner's TikTok uid. Empty = panel disabled. */\n"
+                "    static final String ADMIN_UID = \"%s\";\n\n"
+                "    /** The owner's sec_uid, or empty if not pinned. */\n"
+                "    static final String ADMIN_SEC_UID = \"%s\";\n"
+                "}\n" % (admin_uid, admin_sec_uid)
+            )
+        if admin_uid:
+            self.detail("admin panel enabled for uid %s" % admin_uid)
+        else:
+            self.detail("admin panel disabled (set MARGYT_ADMIN_UID to enable)")
+
     def write_theme(self, arsc: Arsc) -> None:
         """The colours TikTok repaints when its own theme changes."""
         owned, safe = nightly.theme_colours(arsc, dexpatch.TIKTOK_PINK)
@@ -642,8 +679,8 @@ class Build:
             entries.append(("assets/margyt/" + eye, os.path.join(asset_root, eye)))
         # the screaming manul cut out of its background, for the running cats (TilcayoRun)
         entries.append(("assets/margyt/manul_run.png", os.path.join(asset_root, "manul_run.png")))
-        # its skins: gold for supporters (assets/manul_run_gold.png)
-        for skin in ("gold",):
+        # its skins: gold for supporters, and the new year one (assets/manul_run_*.png)
+        for skin in ("gold", "newyear"):
             entries.append(("assets/margyt/manul_run_%s.png" % skin, os.path.join(asset_root, "manul_run_%s.png" % skin)))
         # a square picture of the same cat for the widget and the settings
         entries.append(("assets/margyt/manul_photo.png", os.path.join(asset_root, "manul_photo.png")))
@@ -702,34 +739,11 @@ class Build:
 
     # --------------------------------------------------------- the icons
 
-    #: what ships, in the order the settings show them
+    #: what ships, in the order the settings show them.
+    #: Only the manul is left: the old base-mod icons are gone. A launcher
+    #: entry is named by its place here, so anything new goes on the end.
     ICONS = [
-        ("grafiti", "Графити"),
-        ("shine", "Блестящий"),
-        ("tiktok", "Косплей на ТикТок"),
-        ("materialyou", "Margyrial You"),
-        ("material3", "Margyrial 3"),
-        ("doodle", "Doodle"),
-        ("glitch", "Глитч"),
-        ("google", "Google"),
-        ("dotted", "Точечная"),
-        ("terminal", "Терминал"),
-        ("yaai", "You are an idiot!"),
-        ("deltamargyt", "Delta Pulse"),
-        ("mteam", "Mteam"),
-        ("deled", "сиводня йа нарисават картино"),
-        ("margytcraft", "TikTok Pulsecraft"),
-        ("tigr", "айй тигрр"),
-        ("govno", "че за говно"),
-        ("glamour", "Гламурная"),
         ("tilcayo", "Манул"),
-        # redrawn in 2.1.0. New ones go at the end: a launcher entry is named
-        # by its place here, and a place that changed would change the icon of
-        # whoever had picked it. The old two stay as they were, under Legacy
-        ("margyrialyou", "Margyrial You"),
-        ("margyrial3", "Margyrial 3"),
-        # 2.3.0: the default is the Vice City picture now, so the mint note is a choice like the others
-        ("classic", "Обычный TikTok Pulse"),
     ]
 
     ICON_PACKAGE = 0x30
@@ -933,6 +947,9 @@ class Build:
         feature_hits["native comment text actions"]=0
         feature_hits["native heart reuse"]=0
         feature_hits["native loading indicator"]=0
+        feature_hits[dexpatch.PET_WIDGET_LABEL]=0
+        feature_hits[dexpatch.PET_BIND_LABEL]=0
+        feature_hits[dexpatch.PET_RESOURCE_LABEL]=0
         feature_hits[dexpatch.FLAG_LABEL]=0
         feature_hits["native avatar shape"]=0
         feature_hits["native avatar ring"]=0
@@ -978,6 +995,9 @@ class Build:
             feature_hits["comment dim exclusion"] += counts.get("native comment cell protection",0)
             feature_hits["native comment text actions"] += counts.get("native comment text actions",0)
             feature_hits["native loading indicator"] += counts.get("native loading indicator",0)
+            feature_hits[dexpatch.PET_WIDGET_LABEL] += counts.get(dexpatch.PET_WIDGET_LABEL,0)
+            feature_hits[dexpatch.PET_BIND_LABEL] += counts.get(dexpatch.PET_BIND_LABEL,0)
+            feature_hits[dexpatch.PET_RESOURCE_LABEL] += counts.get(dexpatch.PET_RESOURCE_LABEL,0)
             feature_hits[dexpatch.FLAG_LABEL] += counts.get(dexpatch.FLAG_LABEL,0)
             feature_hits[dexpatch.HDR_LABEL] += counts.get(dexpatch.HDR_LABEL,0)
             feature_hits[dexpatch.START_LABEL] += counts.get(dexpatch.START_LABEL,0)

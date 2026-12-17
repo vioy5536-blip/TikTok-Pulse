@@ -50,7 +50,7 @@ public final class Badges {
      * brand file (which other parts of the mod still use) is left alone.
      */
     // Set your own badge service here, or leave empty to use Brand.API from brand.json.
-    private static final String SERVICE = "";
+    private static final String SERVICE = "https://pushistoe.pythonanywhere.com";
 
     public static final String SERVER = configuredApi();
 
@@ -523,8 +523,9 @@ public static final String KEY = "badges_on";
     private static String localised(JSONObject one, String field) {
         String language = Locale.getDefault().getLanguage();
         String translated = one.optString(field + "_" + language, "");
-        if (translated.length() > 0) return translated;
-        return one.optString(field, "");
+        // The service is not in this apk and may still hold rows written for
+        // the base. Keep its grant data, but give the phone the fork's name.
+        return Words.of(translated.length() > 0 ? translated : one.optString(field, ""));
     }
 
     private static int colour(String hex) {

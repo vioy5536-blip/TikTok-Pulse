@@ -46,6 +46,7 @@ public final class Backup {
             Flags.KEY_COMMENT_REPOST, Flags.KEY_SELF_REPOST, Flags.KEY_NEW_PROFILE, AvatarShape.KEY, AvatarShape.SPIN_KEY,
             Screamer.KEY, Screamer.KEY_SOUND,
             Streaks.KEY_ON, Streaks.KEY_MODE, Streaks.KEY_TEXT,
+            Seriychik.KEY_MODE, Seriychik.KEY_PRESET, ResumeWatch.KEY,
             Updater.KEY_REMIND
     };
 
@@ -172,7 +173,7 @@ public final class Backup {
             }
             global.apply();appearance.apply();AppearanceColors.reload();Design.reload();
             FeedRail.reloadSettings();AvatarShape.reloadSettings();NavBar.reloadSettings();
-            FeedBlacklist.reload();PlayerTools.accountChanged();ProfileLayout.reload();MessageTimes.reload();ModNotifications.reload();Repost.reload();
+            FeedBlacklist.reload();PlayerTools.accountChanged();ProfileLayout.reload();MessageTimes.reload();ModNotifications.reload();Repost.reload();Seriychik.reload();
             Themes.forget();
             Fonts.reload();
             LikeColors.reload();
@@ -199,7 +200,7 @@ public final class Backup {
         };
         else if (group == 2) keys = new String[] {
                 Sound.KEY, Seekbar.KEY, Dates.KEY, Dim.KEY_ON, Dim.KEY_HOW,
-                "message_times","friends_pinned","dl_quality","frame_quality","player_default_speed","player_seek_step","player_reverse_rate",
+                "message_times","friends_pinned","dl_quality","frame_quality","player_default_speed","player_seek_step","player_reverse_rate",ResumeWatch.KEY,
                 Download.KEY, Download.KEY_ALWAYS, Avatars.KEY,
                 Stickers.KEY, Comments.KEY_COPY, Streaks.KEY_ON, Streaks.KEY_MODE, Streaks.KEY_TEXT
         };
@@ -221,7 +222,7 @@ public final class Backup {
         edit.apply();
         Design.reload();
         FeedRail.reloadSettings();AvatarShape.reloadSettings();NavBar.reloadSettings();
-        FeedBlacklist.reload();PlayerTools.accountChanged();ProfileLayout.reload();MessageTimes.reload();ModNotifications.reload();Repost.reload();
+        FeedBlacklist.reload();PlayerTools.accountChanged();ProfileLayout.reload();MessageTimes.reload();ModNotifications.reload();Repost.reload();Seriychik.reload();
         Themes.forget();
         Fonts.reload();
         LikeColors.reload();

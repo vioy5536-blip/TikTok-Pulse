@@ -32,13 +32,17 @@ import java.util.Random;
  */
 final class ThanksSpace extends View {
 
-    /** Someone thanked: what is written, the line under it, and what holding the name does. */
+    /** Someone thanked: what is written, the line under it, and what holding/tapping the name does. */
     static final class Person {
         final String name, role;
         final Runnable hold;
+        final Runnable tap;
         final int egg;
         Person(String name, String role, int egg, Runnable hold) {
-            this.name = name; this.role = role; this.egg = egg; this.hold = hold;
+            this(name, role, egg, hold, null);
+        }
+        Person(String name, String role, int egg, Runnable hold, Runnable tap) {
+            this.name = name; this.role = role; this.egg = egg; this.hold = hold; this.tap = tap;
         }
     }
 
@@ -50,7 +54,7 @@ final class ThanksSpace extends View {
         Planet(String name, int colour, Runnable open) { this.name = name; this.colour = colour; this.open = open; }
     }
 
-    static final int EGG_TILCAYO = 0, EGG_CONSTELLATION = 1, EGG_SCATTER = 2, EGG_LOTUS = 3, EGG_GHOST = 4, EGG_HEART = 5;
+    static final int EGG_TILCAYO = 0, EGG_CONSTELLATION = 1, EGG_SCATTER = 2, EGG_LOTUS = 3, EGG_GHOST = 4, EGG_HEART = 5, EGG_GEMINI = 6;
 
     private final List<Person> people;
     private final List<Planet> planets;
@@ -271,14 +275,43 @@ final class ThanksSpace extends View {
         float x = nameX[i], y = nameY[i];
         chalk.setTextSize(nameSize[i]);
         float width = chalk.measureText(person.name);
-        nameBoxes[i].set(x - 12 * d, y - nameSize[i] * 1.05f, x + width + 12 * d, y + 24 * d);
+        nameBoxes[i].set(x - 12 * d, y - nameSize[i] * 1.05f, x + width + 12 * d, y + 40 * d);
         canvas.save();
         canvas.rotate(nameTilt[i], x + width / 2, y - nameSize[i] / 3);
         if (people.get(i).egg == EGG_SCATTER && eggAt[i] >= 0) drawScattered(canvas, i, now, x, y);
         else canvas.drawText(person.name, x, y, chalk);
-        chalk.setTextSize(Math.min(16 * d, nameSize[i] * .5f));
-        String role = person.role.length() > 40 ? person.role.substring(0, 38) + "…" : person.role;
-        canvas.drawText(role, x + 2 * d, y + 20 * d, chalk);
+        chalk.setTextSize(Math.min(15 * d, nameSize[i] * .48f));
+        String role = person.role;
+        float roleWidth = chalk.measureText(role);
+        float maxRoleWidth = getWidth() - x - 30 * d;
+        if (roleWidth > maxRoleWidth) {
+            // Split into two lines at a word boundary
+            String[] words = role.split(" ");
+            StringBuilder line1 = new StringBuilder();
+            StringBuilder line2 = new StringBuilder();
+            boolean onLine1 = true;
+            for (String w : words) {
+                String test = (onLine1 ? line1 : line2) + (line1.length() > 0 || line2.length() > 0 ? " " : "") + w;
+                if (onLine1 && chalk.measureText(test) > maxRoleWidth) {
+                    onLine1 = false;
+                    line2.append(w);
+                } else {
+                    if (onLine1) {
+                        if (line1.length() > 0) line1.append(" ");
+                        line1.append(w);
+                    } else {
+                        if (line2.length() > 0) line2.append(" ");
+                        line2.append(w);
+                    }
+                }
+            }
+            canvas.drawText(line1.toString(), x + 2 * d, y + 19 * d, chalk);
+            if (line2.length() > 0) {
+                canvas.drawText(line2.toString(), x + 2 * d, y + 36 * d, chalk);
+            }
+        } else {
+            canvas.drawText(role, x + 2 * d, y + 20 * d, chalk);
+        }
         canvas.restore();
     }
 
@@ -310,7 +343,12 @@ final class ThanksSpace extends View {
         chalk.setTextSize(19 * d);
         float label = chalk.measureText(planet.name);
         float span = w + radius * 4 + label;
-        float x = ((t * 26 * d + i * span * .37f) % span) - radius * 2;
+        float x;
+        if (planets.size() == 1) {
+            x = w / 2f - (radius * 2.2f + label) / 2f;
+        } else {
+            x = ((t * 26 * d + i * span * .37f) % span) - radius * 2;
+        }
         y += 5 * d * (float) Math.sin(t * .9f + i);
         box.set(x - radius * 1.7f, y - radius * .5f, x + radius * 1.7f, y + radius * .5f);
         line.setStrokeWidth(2.2f * d);
@@ -359,7 +397,12 @@ final class ThanksSpace extends View {
                 removeCallbacks(hold);
                 if (held) return true;
                 if (pressed >= 0 && nameBoxes[pressed].contains(x, y)) {
-                    egg(pressed);
+                    Person person = people.get(pressed);
+                    if (person.tap != null) {
+                        person.tap.run();
+                    } else {
+                        egg(pressed);
+                    }
                     return true;
                 }
                 for (int i = 0; i < planetBoxes.length; i++) {
@@ -417,6 +460,7 @@ final class ThanksSpace extends View {
             if (egg == EGG_CONSTELLATION) { if (!constellation(canvas, at, since)) eggAt[i] = -1; }
             else if (egg == EGG_LOTUS) { if (!lotus(canvas, i, at, since)) eggAt[i] = -1; }
             else if (egg == EGG_HEART) { if (!chalkHeart(canvas, i, at, since)) eggAt[i] = -1; }
+            else if (egg == EGG_GEMINI) { if (!gemini(canvas, at, since)) eggAt[i] = -1; }
         }
     }
 
@@ -443,6 +487,125 @@ final class ThanksSpace extends View {
             canvas.drawCircle(ex, ey, 4.5f * d * twinkle * (grow < 1 ? grow : 1), fill);
         }
         nebula(canvas, cx, cy, 70 * d * grow, Color.argb(Math.round(110 * fade), 217, 119, 87));
+        return true;
+    }
+
+    /**
+     * Gemini's four-rayed neon spark: a signature concave star (✦) with a soft
+     * radial glow backdrop in cyan→purple→pink, thin glowing rays that bloom
+     * and pulse, and 2–3 delicate spark-trails with star tips.
+     */
+    private boolean gemini(Canvas canvas, RectF at, float since) {
+        if (since > 3.5f) return false;
+        
+        int w = getWidth();
+        float cx = Math.min(w - 120 * d, at.centerX() + 80 * d);
+        float cy = at.centerY();
+        
+        float grow = Math.min(1f, since / 1.2f);
+        float pulse = 1f + 0.12f * (float) Math.sin(since * 7f);
+        float fade = since < 2.2f ? 1f : 1f - (since - 2.2f) / 1.3f;
+        
+        // Soft radial gradient backdrop: cyan #4285F4 → purple #9B72CB → pink #D96570
+        float backdropRadius = 90 * d * grow * pulse;
+        RadialGradient backdrop = new RadialGradient(cx, cy, backdropRadius,
+                new int[]{
+                    0x004285F4,  // transparent cyan
+                    0x404285F4,  // cyan
+                    0x609B72CB,  // purple
+                    0x40D96570,  // pink
+                    0x00D96570   // transparent pink
+                },
+                new float[]{0f, 0.3f, 0.55f, 0.8f, 1f},
+                Shader.TileMode.CLAMP);
+        fill.setShader(backdrop);
+        canvas.drawCircle(cx, cy, backdropRadius, fill);
+        fill.setShader(null);
+        
+        // Four-rayed concave star (✦) - thin glowing outline
+        float starSize = 28 * d * grow * pulse;
+        float strokeWidth = 2.5f * d * (0.7f + 0.3f * (float) Math.sin(since * 5f));
+        
+        path.reset();
+        // Concave star shape: 4 rays with indented sides
+        for (int r = 0; r < 4; r++) {
+            double a = Math.PI * 2 * r / 4 - Math.PI / 4; // 45° offset for diamond orientation
+            float outerR = starSize;
+            float innerR = starSize * 0.38f;
+            
+            float x1 = cx + (float) Math.cos(a - Math.PI / 8) * innerR;
+            float y1 = cy + (float) Math.sin(a - Math.PI / 8) * innerR;
+            float x2 = cx + (float) Math.cos(a) * outerR;
+            float y2 = cy + (float) Math.sin(a) * outerR;
+            float x3 = cx + (float) Math.cos(a + Math.PI / 8) * innerR;
+            float y3 = cy + (float) Math.sin(a + Math.PI / 8) * innerR;
+            
+            if (r == 0) path.moveTo(x1, y1);
+            else path.lineTo(x1, y1);
+            path.lineTo(x2, y2);
+            path.lineTo(x3, y3);
+        }
+        path.close();
+        
+        // Glow layers for the star outline
+        float starAlpha = Math.round(200 * fade * grow);
+        // Outer glow
+        line.setStrokeWidth(strokeWidth * 3f);
+        line.setColor(Color.argb(Math.round(starAlpha * 0.15f), 0x42, 0x85, 0xF4));
+        line.setStyle(Paint.Style.STROKE);
+        canvas.drawPath(path, line);
+        // Middle glow
+        line.setStrokeWidth(strokeWidth * 1.8f);
+        line.setColor(Color.argb(Math.round(starAlpha * 0.35f), 0x9B, 0x72, 0xCB));
+        canvas.drawPath(path, line);
+        // Core outline
+        line.setStrokeWidth(strokeWidth);
+        line.setColor(Color.argb(starAlpha, 0xFF, 0xFF, 0xFF));
+        canvas.drawPath(path, line);
+        
+        // Central subtle pulse
+        float coreR = 6 * d * pulse * grow;
+        float coreAlpha = Math.round(140 * fade);
+        fill.setColor(Color.argb(Math.round(coreAlpha * 0.15f), 0x42, 0x85, 0xF4));
+        canvas.drawCircle(cx, cy, coreR * 2.5f, fill);
+        fill.setColor(Color.argb(Math.round(coreAlpha * 0.3f), 0x9B, 0x72, 0xCB));
+        canvas.drawCircle(cx, cy, coreR * 1.5f, fill);
+        fill.setColor(Color.argb(coreAlpha, 0xFF, 0xFF, 0xFF));
+        canvas.drawCircle(cx, cy, coreR * 0.5f, fill);
+        
+        // 2–3 delicate spark trails with star tips
+        int sparkCount = 2 + (int)(since * 0.8f) % 2; // 2 or 3 sparks
+        for (int s = 0; s < sparkCount; s++) {
+            double sparkAngle = Math.PI * 2 * (s + since * 0.15f) / sparkCount + Math.PI / 4;
+            float sparkLen = (35 + s * 8) * d * grow * pulse;
+            float sparkFade = fade * (0.6f + 0.4f * (float) Math.sin(since * 8 + s));
+            
+            float sx = cx + (float) Math.cos(sparkAngle) * sparkLen;
+            float sy = cy + (float) Math.sin(sparkAngle) * sparkLen;
+            
+            // Trail line
+            line.setStrokeWidth(1.2f * d);
+            int trailColor = new int[]{0xFF4285F4, 0xFF9B72CB, 0xFFD96570}[s % 3];
+            line.setColor(Color.argb(Math.round(180 * sparkFade), Color.red(trailColor), Color.green(trailColor), Color.blue(trailColor)));
+            line.setStyle(Paint.Style.STROKE);
+            canvas.drawLine(cx, cy, sx, sy, line);
+            
+            // Star tip at the end
+            float tipSize = 3.5f * d * pulse;
+            float tipAlpha = Math.round(220 * sparkFade);
+            path.reset();
+            for (int t = 0; t < 4; t++) {
+                double ta = Math.PI * 2 * t / 4;
+                float tx = sx + (float) Math.cos(ta) * tipSize;
+                float ty = sy + (float) Math.sin(ta) * tipSize;
+                if (t == 0) path.moveTo(tx, ty);
+                else path.lineTo(tx, ty);
+            }
+            path.close();
+            fill.setColor(Color.argb(tipAlpha, 0xFF, 0xFF, 0xFF));
+            canvas.drawPath(path, fill);
+        }
+        
         return true;
     }
 

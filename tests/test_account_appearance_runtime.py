@@ -36,6 +36,7 @@ STUBS['cat/narezany/margyt/ProfileLayout.java']='package cat.narezany.margyt;cla
 STUBS['cat/narezany/margyt/MessageTimes.java']='package cat.narezany.margyt;class MessageTimes{static void reload(){}}'
 STUBS['cat/narezany/margyt/ModNotifications.java']='package cat.narezany.margyt;class ModNotifications{static void reload(){}}'
 STUBS['cat/narezany/margyt/Repost.java']='package cat.narezany.margyt;class Repost{static void reload(){} static void anchor(Object c){} static boolean visibility(Object v,int value){return false;}static boolean replacing(Object v){return false;}}'
+STUBS['cat/narezany/margyt/Seriychik.java']='package cat.narezany.margyt;class Seriychik{static void reload(){}}'
 
 HARNESS='''package cat.narezany.margyt;import android.content.*;import com.ss.android.ugc.aweme.profile.model.User;
 public class AppearanceHarness {

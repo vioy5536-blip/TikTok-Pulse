@@ -144,7 +144,7 @@ public final class Frames {
 
     private static String localised(JSONObject one, String field) {
         String translated = one.optString(field + "_" + Locale.getDefault().getLanguage(), "");
-        return translated.length() > 0 ? translated : one.optString(field, "");
+        return Words.of(translated.length() > 0 ? translated : one.optString(field, ""));
     }
 
     /** The frame an account shows, or null. */

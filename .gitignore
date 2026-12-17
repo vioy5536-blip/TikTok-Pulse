@@ -3,6 +3,7 @@
 apk/
 work/
 build/
+out/
 
 # Downloaded tooling
 tools/

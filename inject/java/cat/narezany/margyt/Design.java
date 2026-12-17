@@ -75,9 +75,16 @@ final class Design {
         context.getSharedPreferences(Margy.PREFS,0).edit().putString(KEY,key).apply();
         chosen=key;style=null;
         OPTICS.clear();GlassBackdrop.changed();
+        ResumeWatch.styleChanged();
+        BottomChrome.styleChanged();
+        NavBar.styleChanged();
     }
 
-    static void reload() { chosen=null;style=null;OPTICS.clear();GlassBackdrop.changed(); }
+    static void reload() { chosen=null;style=null;OPTICS.clear();GlassBackdrop.changed();
+        ResumeWatch.styleChanged();
+        BottomChrome.styleChanged();
+        NavBar.styleChanged();
+    }
     static String name() { return style().name; }
     static String caption(String value) { return value.replace("Material 3",name()); }
 
@@ -110,7 +117,9 @@ final class Design {
 
     static boolean draw(Canvas canvas, Drawable drawable, View view, RectF rect, float top, float bottom, int colour, float press) {
         if (!frosted()) return false;
+        if (view != null && view.getContext() instanceof SettingsActivity) return false;
         if (GlassBackdrop.capturing) return false;
+        if (CommentStyle.anyOpen()) return false;
         if (view == null || rect.width() <= 0 || rect.height() <= 0) return false;
         GlassOptics optics = OPTICS.get(drawable);
         if (optics == null) { optics = new GlassOptics(); OPTICS.put(drawable, optics); }
@@ -132,7 +141,7 @@ final class Design {
     }
 
     private static void decorate(View view) {
-        if (frosted()) {
+        if (frosted() && !(view.getContext() instanceof SettingsActivity)) {
             Drawable bg = view.getBackground();
             if (bg instanceof GradientDrawable && !(bg instanceof ColourSample)
                     && !(view instanceof android.widget.ImageView)) {
@@ -181,6 +190,16 @@ final class Design {
             window.setStatusBarColor(Color.TRANSPARENT);
             window.setNavigationBarColor(Color.TRANSPARENT);
         }
+    }
+
+    static void glassBar(Window window) {
+        if (window == null) return;
+        window.setNavigationBarColor(Color.TRANSPARENT);
+        View decor = window.getDecorView();
+        int ui = decor.getSystemUiVisibility();
+        ui |= View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+        ui |= View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+        decor.setSystemUiVisibility(ui);
     }
 
     /** A colour editor must show the actual colour, rather than turn its sample into glass. */

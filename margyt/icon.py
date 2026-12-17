@@ -111,6 +111,7 @@ class Icon:
 
     def _replace_adaptive(self, path: str, axml: Axml) -> None:
         self.log.append("  %s: adaptive icon, following its layers" % path)
+        foreground_ref = None
         for layer in ("background", "foreground"):
             for node in axml.elements(layer):
                 attr = axml.attr(node, "drawable")
@@ -120,7 +121,22 @@ class Icon:
                 if attr.kind != TYPE_REFERENCE:
                     self.log.append("    <%s> is not a reference, left alone" % layer)
                     continue
+                if layer == "foreground":
+                    foreground_ref = attr.data
                 self._replace_layer(attr.data, layer)
+
+        # Add <monochrome android:drawable="@mipmap/ic_launcher_foreground"/>
+        # so Android's themed icons use the foreground glyph instead of
+        # compressing full.png into a grey square.
+        if foreground_ref is not None:
+            root_nodes = axml.elements("adaptive-icon")
+            if root_nodes:
+                mono = axml.make_element("monochrome")
+                axml.set_attr_ref(mono, "drawable", foreground_ref)
+                axml.close_element(mono)
+                axml.insert_into(root_nodes[0], [mono])
+                self.apk.replace(path, axml.build())
+                self.log.append("    added <monochrome android:drawable=\"@mipmap/ic_launcher_foreground\"/>")
 
     def _replace_layer(self, res_id: int, layer: str) -> None:
         values = self.arsc.values(res_id)

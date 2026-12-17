@@ -75,6 +75,18 @@ STICKERS = "Lcat/narezany/margyt/Stickers;"
 STREAKS = "Lcat/narezany/margyt/Streaks;"
 STREAK_DATA = "Lcom/ss/android/ugc/aweme/im/streak/api/StreakData;"
 STREAK_SERVICE = "Lcom/ss/android/ugc/aweme/im/streak/api/IStreakService;"
+# The streak pet ("Серийчик"): the widget assembly that renders it, the inbox row
+# that binds it, and the mod class that dresses the manul over it. The assembly is
+# a real name; it is mounted in the chat, the inbox and the streak panel alike.
+SERIYCHIK = "Lcat/narezany/margyt/Seriychik;"
+PET_WIDGET = "Lcom/ss/android/ugc/aweme/im/streak/impl/pet/assem/StreakPetWidgetAssem;"
+PET_CHAT_VH = "Lcom/ss/android/ugc/aweme/im/chatlist/impl/ui/viewholder/chatlistvo/ChatListIMBaseVH;"
+# The resource helper is obfuscated, but the line it logs while starting the pet
+# download is its own and no other class carries it -- the anchor for that hook.
+PET_RESOURCE_ANCHOR = "StreakPetResourceHelper start download "
+PET_WIDGET_LABEL = "native streak pet widget"
+PET_BIND_LABEL = "native streak pet bind"
+PET_RESOURCE_LABEL = "native streak pet resource"
 STICKER_ITEM = "Lcom/ss/android/ugc/aweme/im/common/model/StickerItem;"
 STICKER_IMAGE = "Lcom/ss/android/ugc/aweme/im/common/model/StickerImage;"
 STICKER_BASE = "Lcom/ss/android/ugc/aweme/im/common/model/StickerBase;"
@@ -1839,6 +1851,8 @@ def carries_an_anchor(dex: bytes) -> bool:
             or any(owner.encode() in dex for owner in (REPOST_CLASS,AVATAR_CLASS,PROFILE_CONTAINER,PROFILE_HEADER,PUSH_GUIDE)+MESSAGE_CLASSES)
             or SPEED_TOUCH_CLASS.encode() in dex or SPEED_EDGE_CLASS.encode() in dex
             or PLAYER_SETTINGS.encode() in dex
+            or PET_WIDGET.encode() in dex or PET_CHAT_VH.encode() in dex
+            or PET_RESOURCE_ANCHOR.encode() in dex
             or defines(dex, PLAYER_VIEW_CONFIG))
 
 
@@ -2044,6 +2058,130 @@ def rewrite_frames(root: str, dex: Optional[bytes] = None) -> Dict[str, int]:
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(changed)
     return {FRAME_LABEL: 1}
+
+
+def rewrite_streak_pet(root: str, dex: Optional[bytes] = None) -> Dict[str, int]:
+    """Dress the manul over the streak pet wherever the widget renders it.
+
+    The pet is a Spark/KitView widget, not an ImageView, so the mod is handed the
+    container it lives in (the FrameLayout TikTok calls `xkg`) and lays its own
+    picture over the widget there. Three landing sites, all found by real names
+    or by a line only one class carries:
+
+      * the widget assembly's onViewCreated / onDestroy -- the container is
+        dressed when the widget is laid out and given back when it goes away.
+        The same assembly is mounted in the open chat, the inbox row and the
+        streak panel, so this one hook covers all three;
+      * the inbox row's bind -- a recycled cell is dressed again for whoever it
+        is bound to now;
+      * the resource helper's download callback -- wrapped so the manul is
+        re-dressed the moment the pet resource lands and the widget updates.
+
+    A release that renames any of these leaves that hook matching nothing: the
+    pet stays native there, and no other part of the app is touched.
+    """
+    counts: Dict[str, int] = {}
+
+    # the widget assembly: dress on layout, let go on destroy
+    if dex is None or defines(dex, PET_WIDGET):
+        path = _class_file(root, PET_WIDGET)
+        if path:
+            with open(path, encoding="utf-8") as handle:
+                text = handle.read()
+
+            def laid_out(match):
+                body = match.group(0)
+                if SERIYCHIK + "->widget" in body:
+                    return body
+                hook = ("    invoke-static/range {p0 .. p1}, "
+                        "%s->widget(Ljava/lang/Object;Landroid/view/View;)V\n" % SERIYCHIK)
+                changed, hits = re.subn(r"(?m)^([ \t]*)return-void",
+                                      lambda m: hook + m.group(0), body)
+                if hits:
+                    counts[PET_WIDGET_LABEL] = counts.get(PET_WIDGET_LABEL, 0) + 1
+                return changed
+
+            def gone(match):
+                body = match.group(0)
+                if SERIYCHIK + "->widgetGone" in body:
+                    return body
+                hook = ("    invoke-static/range {p0 .. p0}, "
+                        "%s->widgetGone(Ljava/lang/Object;)V\n" % SERIYCHIK)
+                changed, hits = re.subn(r"(?m)^([ \t]*)return-void",
+                                      lambda m: hook + m.group(0), body)
+                if hits:
+                    counts[PET_WIDGET_LABEL] = counts.get(PET_WIDGET_LABEL, 0) + 1
+                return changed
+
+            changed = re.sub(
+                r"(?ms)^\.method public (?:final )?onViewCreated\(Landroid/view/View;\)V.*?^\.end method",
+                laid_out, text)
+            changed = re.sub(
+                r"(?ms)^\.method public (?:final )?onDestroy\(\)V.*?^\.end method",
+                gone, changed)
+            if changed != text:
+                with open(path, "w", encoding="utf-8") as handle:
+                    handle.write(changed)
+
+    # the inbox row: dress again on every bind, so a recycled cell is noticed
+    if dex is None or defines(dex, PET_CHAT_VH):
+        path = _class_file(root, PET_CHAT_VH)
+        if path:
+            with open(path, encoding="utf-8") as handle:
+                text = handle.read()
+
+            def bound(match):
+                body = match.group(0)
+                if SERIYCHIK + "->bind" in body:
+                    return body
+                hook = ("    iget-object v0, p0, "
+                        "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;\n"
+                        "    invoke-static {v0}, %s->bind(Landroid/view/View;)V\n" % SERIYCHIK)
+                # at the first instruction, after .registers/.annotation/.prologue/.line;
+                # v0 is free there -- the method's own first result lands in it later
+                changed, hits = re.subn(
+                    r"(?m)^(    (?:move|const|invoke|sget|iget|new|return|if|check)[\w/-]*(?: |$))",
+                    lambda m: hook + m.group(0), body, count=1)
+                if hits:
+                    counts[PET_BIND_LABEL] = counts.get(PET_BIND_LABEL, 0) + 1
+                return changed
+
+            changed = re.sub(
+                r"(?ms)^\.method public (?:final )?r7\(LX/0T6e;I\)V.*?^\.end method",
+                bound, text)
+            if changed != text:
+                with open(path, "w", encoding="utf-8") as handle:
+                    handle.write(changed)
+
+    # the resource helper: wrap the download callback, anchored by its own log line
+    if dex is None or PET_RESOURCE_ANCHOR.encode() in dex:
+        fetch = re.compile(
+            r"    invoke-virtual \{([^}]*)\}, Lcom/bytedance/forest/Forest;->fetchResourceAsync"
+            r"\(Ljava/lang/String;Lcom/bytedance/forest/model/RequestParams;"
+            r"Lkotlin/jvm/functions/Function1;\)L[^;]+;")
+        for dirpath, _dirs, files in os.walk(root):
+            for name in files:
+                if not name.endswith(".smali"):
+                    continue
+                path = os.path.join(dirpath, name)
+                with open(path, encoding="utf-8") as handle:
+                    text = handle.read()
+                if PET_RESOURCE_ANCHOR not in text or SERIYCHIK + "->resource" in text:
+                    continue
+
+                def wrapped(match):
+                    registers = match.group(1)
+                    callback = registers.split(",")[-1].strip()
+                    pre = ("    invoke-static {%s}, %s->resource(Ljava/lang/Object;)Ljava/lang/Object;\n"
+                           "    move-result-object %s\n" % (callback, SERIYCHIK, callback))
+                    return pre + match.group(0)
+
+                changed, hits = fetch.subn(wrapped, text)
+                if hits:
+                    counts[PET_RESOURCE_LABEL] = counts.get(PET_RESOURCE_LABEL, 0) + hits
+                    with open(path, "w", encoding="utf-8") as handle:
+                        handle.write(changed)
+    return counts
 
 
 def touches_a_model(dex: bytes) -> bool:
@@ -2386,6 +2524,10 @@ def rewrite_targets() -> List[str]:
     out.append(LOADING + "->draw(Landroid/view/View;Landroid/graphics/Canvas;)Z")
     out.append(DATES+"->bindAuthor(Ljava/lang/Object;)V")
     out.append(DATES+"->bindPost(Ljava/lang/Object;Ljava/lang/Object;)V")
+    out.append(SERIYCHIK+"->widget(Ljava/lang/Object;Landroid/view/View;)V")
+    out.append(SERIYCHIK+"->widgetGone(Ljava/lang/Object;)V")
+    out.append(SERIYCHIK+"->bind(Landroid/view/View;)V")
+    out.append(SERIYCHIK+"->resource(Ljava/lang/Object;)Ljava/lang/Object;")
     for name, _original, replacement, target in WILD_SOURCES:
         out.append("%s->%s%s" % (target, name, replacement))
     for label, descriptor, ours, target in DISCOVERED_STATICS:
@@ -2561,6 +2703,7 @@ def rewrite_everything(root: str, literals: Optional[Dict[str, str]] = None,
     counts.update(rewrite_cards(root))
     counts.update(rewrite_recall(root, dex))
     counts.update(rewrite_frames(root, dex))
+    counts.update(rewrite_streak_pet(root, dex))
     if dex is None or b"setPrimaryClip" in dex:
         counts.update(rewrite_clipboard(root))
     return counts

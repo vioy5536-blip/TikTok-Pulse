@@ -1,5 +1,5 @@
 {
-  "_comment": "Badges TikTok Pulse draws after a name. The app reads this file from the repository at startup and every five minutes, so a badge is added by editing it here -- no new build, no update.",
+  "_comment": "The grant list for the badge service. A phone reads the service's /badges answer and keeps a copy of it on disk; this file is edited here by `python3 -m margyt --badge` and served from there. Changing a title or a text here does not rewrite an already deployed service.",
   "_fields": {
     "id": "anything, as long as it is unique",
     "users": "TikTok account ids, the numeric ones that do not change with the username",
@@ -16,9 +16,9 @@
       "users": [],
       "colour": "8DD1B0",
       "title": "TikTok Pulse",
-      "text": "The founder of Margy and MargyT",
-      "text_ru": "Основатель Margy и MargyT",
-      "text_uk": "Засновник Margy і MargyT",
+      "text": "The founder of TikTok Pulse",
+      "text_ru": "Основатель TikTok Pulse",
+      "text_uk": "Засновник TikTok Pulse",
       "button": "Got it",
       "button_ru": "Понятно",
       "button_uk": "Зрозуміло"
@@ -72,7 +72,7 @@
       "users": [],
       "colour": "FFE9A0",
       "title": "TikTok Pulse",
-      "text": "толстопузая маргиТ",
+      "text": "толстопузая TikTok Pulse",
       "button": "uhh nope",
       "button_ru": "нет",
       "button_uk": "no"

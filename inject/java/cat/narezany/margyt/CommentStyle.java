@@ -21,6 +21,14 @@ final class CommentStyle {
     static boolean enabled(){Context context=Margy.context();return context==null || context.getSharedPreferences(Margy.PREFS,0).getBoolean(KEY,true);}
     static void set(boolean value){Context context=Margy.context();if(context!=null)context.getSharedPreferences(Margy.PREFS,0).edit().putBoolean(KEY,value).apply();refresh();}
     static void refresh(){for(Observer observer:new ArrayList<>(WINDOWS.values()))observer.schedule();}
+    private static long checkedAt;private static boolean anyShown;
+    static boolean anyOpen(){
+        long now=android.os.SystemClock.uptimeMillis();if(now-checkedAt<48L)return anyShown;checkedAt=now;
+        boolean found=false;for(View root:new ArrayList<>(WINDOWS.keySet()))if(root!=null && open(root)){found=true;break;}
+        if(found!=anyShown){anyShown=found;for(View root:new ArrayList<>(WINDOWS.keySet()))if(root!=null)root.post(()->repaint(root));}
+        return found;
+    }
+    private static void repaint(View view){view.invalidate();if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++)repaint(group.getChildAt(i));}}
     static boolean open(View root){
         Observer observer=WINDOWS.get(root);View sheet=observer==null?null:observer.sheet.get();
         if(sheet==null || !sheet.isAttachedToWindow() || !sheet.isShown())return false;

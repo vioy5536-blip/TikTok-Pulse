@@ -68,6 +68,7 @@ public final class SettingsRow implements Application.ActivityLifecycleCallbacks
         if (!activity.getClass().getName().startsWith("cat.narezany.margyt.")) {
             View decor = activity.getWindow() == null ? null : activity.getWindow().getDecorView();
             if (decor != null) decor.post(() -> { try { Themes.relook(); } catch (Throwable ignored) {} });
+            if (Design.glass()) Design.glassBar(activity.getWindow());
         }
         Screen.at(activity);
         if(activity.getClass().getName().startsWith("cat.narezany.margyt.")){

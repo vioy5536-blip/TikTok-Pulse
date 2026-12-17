@@ -60,12 +60,16 @@ final class FrameCapture {
   String key="frame_"+java.util.UUID.randomUUID();Screen.progress(key,Text.SAVE_FRAME,-1);
   Net.away("frame",()->{
    boolean success=false;
+   final Bitmap[] held = new Bitmap[1];
    try(java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream()){
-    if(!bitmap.compress(Bitmap.CompressFormat.JPEG,94,out))throw new java.io.IOException("Frame compression failed");
+    Bitmap processed=PhotoProcess.process(bitmap);
+    held[0] = processed != null ? processed : bitmap;
+    if(processed != null && processed != bitmap){bitmap.recycle();}
+    if(!held[0].compress(Bitmap.CompressFormat.JPEG,94,out))throw new java.io.IOException("Frame compression failed");
     success=Gallery.save(c,out.toByteArray(),"frame_"+System.currentTimeMillis()+"_"+java.util.UUID.randomUUID()+".jpg","image/jpeg")!=null;
     if(!success)Screen.say(Text.MEDIA_FAILED);
    }catch(Throwable error){Diary.note("frame save: "+error);Screen.say(Text.MEDIA_FAILED);}
-   finally{bitmap.recycle();busy=false;if(success)Screen.progressDone(key);else Screen.progressGone(key);}
+   finally{if(held[0] != null)held[0].recycle();busy=false;if(success)Screen.progressDone(key);else Screen.progressGone(key);}
   });
  }
 }

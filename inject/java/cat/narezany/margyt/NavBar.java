@@ -162,6 +162,8 @@ final class NavBar {
         return capsule != null && capsule.worn;
     }
 
+    static void styleChanged() {}
+
     // ----------------------------------------------------------- finding the bar
 
     /**

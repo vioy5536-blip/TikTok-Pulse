@@ -17,9 +17,9 @@ final class Version {
 
     private Version() {}
 
-    static final String MOD = "1.0.0";
+    static final String MOD = "1.1.0";
     /** What the update is called, from VERSION-NAME; empty when it has no name. */
-    static final String NAME = "FIRST RELEASE";
+    static final String NAME = "New Year Pre-Release";
     static final String TIKTOK = "47.2.41";
     static final boolean TEST = false;
     /** A profiling build (MARGYT_PROFILE=1): the mod's probes write to the log. */

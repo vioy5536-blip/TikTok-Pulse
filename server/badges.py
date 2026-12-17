@@ -79,6 +79,7 @@ import mc
 import admin_mod
 import sponsor
 import tiktok
+import words as visible_words
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "badges.db")
@@ -589,8 +590,8 @@ def frames_for_panel():
     for row in db.execute("SELECT id, image, title_ru, title, text_ru, badge FROM frame ORDER BY place, id").fetchall():
         by_badge = db.execute("SELECT COUNT(*) FROM held WHERE badge = ?", (row[5],)).fetchone()[0]
         by_hand = db.execute("SELECT COUNT(*) FROM frame_given WHERE frame = ?", (row[0],)).fetchone()[0]
-        out.append({"id": row[0], "image": row[1], "title": row[2] or row[3], "text": row[4],
-                    "by_badge": by_badge, "by_hand": by_hand})
+        out.append({"id": row[0], "image": row[1], "title": visible_words.pulse(row[2] or row[3]),
+                    "text": visible_words.pulse(row[4]), "by_badge": by_badge, "by_hand": by_hand})
     db.close()
     return out
 
@@ -646,9 +647,11 @@ def public():
             "SELECT id, colour, image, title, text, text_ru, text_uk, button,"
             " title_ru, title_uk FROM badge"):
         badges[row[0]] = {
-            "id": row[0], "colour": row[1], "image": stamped(row[2]), "title": row[3],
-            "text": row[4], "text_ru": row[5], "text_uk": row[6], "button": row[7],
-            "title_ru": row[8], "title_uk": row[9],
+            "id": row[0], "colour": row[1], "image": stamped(row[2]),
+            "title": visible_words.pulse(row[3]),
+            "text": visible_words.pulse(row[4]), "text_ru": visible_words.pulse(row[5]),
+            "text_uk": visible_words.pulse(row[6]), "button": visible_words.pulse(row[7]),
+            "title_ru": visible_words.pulse(row[8]), "title_uk": visible_words.pulse(row[9]),
             "users": [],
         }
     # the order a person chose is the order their badges are listed in
@@ -667,8 +670,11 @@ def public():
     # what the administration says about an account, shown on its profile
     verdicts = {uid: {"good": bool(good), "reason": reason}
                 for uid, good, reason in db.execute("SELECT uid, good, reason FROM verdict")}
-    frames = [{"id": row[0], "image": stamped(row[1]), "scale": row[2], "dy": row[3], "title": row[4],
-               "title_ru": row[5], "title_uk": row[6], "text": row[7], "text_ru": row[8], "text_uk": row[9],
+    frames = [{"id": row[0], "image": stamped(row[1]), "scale": row[2], "dy": row[3],
+               "title": visible_words.pulse(row[4]),
+               "title_ru": visible_words.pulse(row[5]), "title_uk": visible_words.pulse(row[6]),
+               "text": visible_words.pulse(row[7]), "text_ru": visible_words.pulse(row[8]),
+               "text_uk": visible_words.pulse(row[9]),
                "shapes": frame_shapes(row[1])}
               for row in db.execute("SELECT id, image, scale, dy, title, title_ru, title_uk, text, text_ru, text_uk"
                                     " FROM frame ORDER BY place, id")]
@@ -1914,7 +1920,8 @@ class Handler(BaseHTTPRequestHandler):
                     handle.write(raw)
 
             # the name heads the popup, the text is the sentence under it.
-            # Every badge used to be called "MargyT" because of this line
+            # Badges used to take the base brand's name here; the fallback is
+            # the badge's own id now.
             db = connect()
             db.execute(
                 "INSERT INTO badge (id, colour, image, title, title_ru, title_uk,"

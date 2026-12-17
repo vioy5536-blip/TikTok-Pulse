@@ -65,7 +65,7 @@ final class UiStyle {
     static final UiStyle MATERIAL = new UiStyle("md3", "Material 3", "", "", MD3, MD3,
             24, 4, 28, 24, -1, 2, 1.45f, .24f, 1f, .065f, .003f, 0, 300, 1.6f, .985f, false, .045f);
     static final UiStyle LIQUID = new UiStyle("glass", "Liquid Glass", "", "", GLASS, GLASS,
-            26, 6, 28, 24, -1, 0, 1.45f, .24f, 1f, .065f, .003f, 26, 300, 1.6f, 1.025f, false, .045f);
+            26, 0, 28, 24, -1, 0, 1.55f, .24f, 0.5f, 0.04f, .003f, 26, 300, 1.6f, 1.025f, false, .045f);
     static final UiStyle ACRYLIC = new UiStyle("fluent", "Fluent", "", "", FLUENT, FLUENT,
             8, 6, 8, 4, 8, 4, 1.15f, .24f, 0f, 0f, .003f, 4, 180, 0f, .995f, true, .075f);
 

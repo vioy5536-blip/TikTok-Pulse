@@ -9,7 +9,7 @@ package cat.narezany.margyt;
  * page the parser mishandled. This prints only that one endpoint, and only in
  * a profiling build, so an ordinary release stays quiet.
  */
-final class PostLog {
+public final class PostLog {
 
     private PostLog() {}
 
@@ -23,7 +23,7 @@ final class PostLog {
      * a fatal error: the account has videos, and the next pull-to-refresh is
      * allowed to ask again. Other profile lists keep TikTok's own answer.
      */
-    static boolean antiCrawler(String url) {
+    public static boolean antiCrawler(String url) {
         if (url == null) return false;
         if (Version.PROFILE) {
             android.util.Log.i("PulsePost", "antiCrawler " + url);
@@ -35,7 +35,7 @@ final class PostLog {
     }
 
     /** Called at the return of the native call interceptor. */
-    static void see(Object call, Object response) {
+    public static void see(Object call, Object response) {
         if (!Version.PROFILE || call == null || response == null) return;
         try {
             Object request = field(call, "mOriginalRequest");

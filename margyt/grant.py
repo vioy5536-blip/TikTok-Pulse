@@ -2,9 +2,10 @@
 
     python3 -m margyt --badge supporter 7000000000000000001 7000000000000000002
 
-The badges live in `badges.json` in the repository and the app re-reads that
-file every five minutes, so a badge granted here is on the phone of everybody
-running the mod within five minutes and without anybody updating anything.
+The badges to grant live in `badges.json` in the repository; the badge
+service serves that list and the app re-reads the service every five minutes,
+so a badge granted here reaches a phone without anybody updating the apk.
+The visible words the app shows come from the service's copy of the list.
 
 This edits the file, commits it and pushes it. `--no-push` stops at the edit.
 """

@@ -1202,24 +1202,28 @@ class PaletteTest(unittest.TestCase):
 
 
 class TheIconsKeepTheirPlaces(unittest.TestCase):
-    """A launcher alias is named by its place in the list, so places are kept.
+    """Only the manul ships now; the old base-mod icons are gone.
 
-    Somebody who picked an icon has a component name saved on their phone,
-    `cat.narezany.margyt.Icon<index>`. Insert an icon in the middle and that
-    name means a different picture; remove one and the entry vanishes from the
-    home screen. New icons go on the end, and this says so out loud.
+    A launcher alias is named by its place in the list, so what is left keeps
+    its place: `tilcayo` is the first and only entry, `Icon0`. Anything new
+    goes on the end, and the old names must not come back by accident.
     """
 
-    SHIPPED = [
-        "grafiti", "shine", "tiktok", "materialyou", "material3", "doodle",
-        "glitch", "google", "dotted", "terminal", "yaai", "deltamargyt",
-        "mteam", "deled", "margytcraft", "tigr", "govno", "glamour",
-    ]
+    SHIPPED = ["tilcayo"]
 
     def test_every_icon_that_shipped_is_where_it_was(self):
         from margyt.build import Build
         keys = [key for key, _label in Build.ICONS]
-        self.assertEqual(keys[:len(self.SHIPPED)], self.SHIPPED)
+        self.assertEqual(keys, self.SHIPPED)
+
+    def test_the_old_base_icons_are_not_shipped(self):
+        from margyt.build import Build
+        keys = [key for key, _label in Build.ICONS]
+        for gone in ("grafiti", "shine", "tiktok", "materialyou", "material3",
+                     "doodle", "glitch", "google", "dotted", "terminal", "yaai",
+                     "deltamargyt", "mteam", "deled", "margytcraft", "tigr",
+                     "govno", "glamour", "margyrialyou", "margyrial3", "classic"):
+            self.assertNotIn(gone, keys)
 class DeveloperModeSourceTest(unittest.TestCase):
     def _read(self, name):
         path = os.path.join(ROOT, "inject", "java", "cat", "narezany", "margyt", name)

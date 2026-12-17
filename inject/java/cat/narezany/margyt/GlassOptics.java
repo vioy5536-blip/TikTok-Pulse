@@ -83,10 +83,10 @@ final class GlassOptics {
     /** The lit edge of the glass: brighter at the top left, where the light comes from. */
     private void rim(Canvas canvas, float radius, float density, float press) {
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(Math.max(1f, density * .8f));
+        paint.setStrokeWidth(Math.max(1f, density * .5f));
         paint.setShader(new LinearGradient(0, 0, local.width(), local.height(), Design.fluent()
                 ? new int[]{0x30ffffff, 0x10ffffff}
-                : new int[]{0x8Cffffff, 0x14ffffff, 0x50ffffff}, null, Shader.TileMode.CLAMP));
+                : new int[]{0x55ffffff, 0x0cffffff, 0x35ffffff}, null, Shader.TileMode.CLAMP));
         local.inset(density * .4f, density * .4f);
         float r = Math.min(radius, local.height() / 2f);
         canvas.drawRoundRect(local, r, r, paint);
@@ -146,7 +146,7 @@ final class GlassOptics {
         int page = Design.pageColour(view.getContext());
         // the surface's own colour knows which theme it is in; a remembered page may not
         if ((NavBar.bright(page) < .5f) != (NavBar.bright(surface | 0xFF000000) < .5f)) page = surface;
-        float amount = Design.fluent() ? (big ? .76f : .66f) : .5f;
+        float amount = Design.fluent() ? (big ? .76f : .66f) : .45f;
         paint.setShader(null);
         paint.setStyle(Paint.Style.FILL);
         paint.setColor((page & 0xffffff) | (Math.round(amount * 255f) << 24));

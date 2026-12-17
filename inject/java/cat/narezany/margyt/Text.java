@@ -696,6 +696,25 @@ final class Text {
     static final String CHIP_COLLAB = pick("КОЛЛАБ", "КОЛАБ", "COLLAB");
 
     static final String FUN = pick("Смешнявки", "Смішнявки", "Silly things");
+    static final String FUN_SERIYCHIK = pick("Серийчик", "Серійчик", "Streak pet");
+    static final String PAGE_SERIYCHIK_NOTE = pick("Питомец серий в чатах", "Улюбленець серій у чатах", "The streak pet in chats");
+    static final String SERIYCHIK_MODE = pick("Режим питомца", "Режим улюбленця", "Pet mode");
+    static final String SERIYCHIK_STANDARD = pick("Стандартный", "Стандартний", "Standard");
+    static final String SERIYCHIK_PULSE = pick("TikTok Pulse", "TikTok Pulse", "TikTok Pulse");
+    static final String SERIYCHIK_MANUL = pick("Манул", "Манул", "Manul");
+    static final String SERIYCHIK_GOLD = pick("Золотой манул", "Золотий манул", "Golden manul");
+    static final String SERIYCHIK_NEWYEAR = pick("Новогодний манул", "Новорічний манул", "New Year manul");
+    static final String SERIYCHIK_CUSTOM = pick("Свой манул +", "Свій манул +", "Your manul +");
+    static final String SERIYCHIK_LOCKED = pick("Золотой манул только у тех, кто поддержал TikTok Pulse", "Золотий манул лише в тих, хто підтримав TikTok Pulse",
+            "The gold manul is for those who supported TikTok Pulse");
+    static final String SERIYCHIK_SAVED = pick("Манул сохранён", "Манула збережено", "Manul saved");
+    static final String SERIYCHIK_PICK_FAILED = pick("Не удалось взять картинку: останется стандартный манул", "Не вдалося взяти зображення: залишиться стандартний манул",
+            "Could not take the picture: the standard manul stays");
+    static final String RESUME = pick("Продолжить просмотр", "Продовжити перегляд", "Resume watching");
+    static final String RESUME_NOTE = pick("Вернулся к видео, которое не досмотрел, — кнопка с таймкодом на пять секунд. Нажми, чтобы перемотать туда, где остановился.",
+            "Повернувся до відео, яке не додивився, — кнопка з таймкодом на п'ять секунд. Натисни, щоб перемотати туди, де зупинився.",
+            "Back on a video you did not finish, a button with its timecode shows for five seconds. Tap it to seek to where you left off.");
+    static final String RESUME_CHIP = pick("Продолжить", "Продовжити", "Resume");
     static final String FUN_LAG = pick("Лаги", "Лаги", "Lag");
     static final String LAG_NOTE = pick("ну лаги че еще", "ну лаги шо ще", "well, lag, what else");
     static final String LAG_TITLE = pick("Приложение TikTok Pulse не отвечает", "Додаток TikTok Pulse не відповідає", "TikTok Pulse isn't responding");
@@ -737,10 +756,15 @@ final class Text {
     static final String FUN_TILCAYO_RUN = pick("Бегающие манулы", "Бігаючі манули", "Running manuls");
     static final String TILCAYO_RUN_NOTE = pick("Внизу экрана бегают пушистые манулы. Нажми на манула, чтобы погладить, зажми, чтобы почесать, нажми два раза, чтобы покормить, много раз, чтобы пощекотать, или схвати и подкинь.", "Унизу екрана бігають пухнасті манули. Натисни на манула, щоб погладити, затисни, щоб почухати, натисни двічі, щоб погодувати, багато разів, щоб полоскотати, або схопи й підкинь.", "Fluffy manuls run along the bottom of the screen. Tap one to pet it, hold to scratch, tap twice to feed, tap a lot to tickle, or grab and toss it.");
     static final String TILCAYO_SKINS = pick("Скин манула", "Скін манула", "Manul skin");
-    static final String[] TILCAYO_SKIN_NAMES = {pick("Обычный", "Звичайний", "Classic"), pick("Золотой", "Золотий", "Gold")};
+    static final String[] TILCAYO_SKIN_NAMES = {
+            pick("Обычный", "Звичайний", "Classic"), pick("Золотой", "Золотий", "Gold"),
+            pick("Новогодний", "Новорічний", "New Year"), pick("Свой манул +", "Свій манул +", "Your manul +")};
     static final String TILCAYO_SKIN_AUTHOR = pick("автор: %s", "автор: %s", "by %s");
     static final String TILCAYO_SKIN_LOCKED = pick("Золотой манул только у тех, кто поддержал TikTok Pulse", "Золотий манул лише в тих, хто підтримав TikTok Pulse",
             "The gold manul is for those who supported TikTok Pulse");
+    static final String TILCAYO_SKIN_SAVED = pick("Манул сохранён", "Манула збережено", "Manul saved");
+    static final String TILCAYO_SKIN_PICK_FAILED = pick("Не удалось взять картинку: останется обычный манул", "Не вдалося взяти зображення: залишиться звичайний манул",
+            "Could not take the picture: the classic manul stays");
     static final String TILCAYO_PURR = pick("мур", "мур", "purr");
     static final String TILCAYO_NOM = pick("ням!", "ням!", "nom!");
     static final String TILCAYO_HEHE = pick("хи-хи", "хі-хі", "hehe");
@@ -1306,7 +1330,6 @@ final class Text {
     static final String VERDICT_SAVED = pick("Пометка сохранена", "Позначку збережено", "Mark saved");
     static final String VERDICT_FAILED = pick("Не получилось сохранить пометку", "Не вдалося зберегти позначку", "Could not save the mark");
 
-    static final String ICON_LEGACY = pick("Legacy", "Legacy", "Legacy");
     static final String DOWNLOAD_WINDOW = pick("Своё окно скачивания", "Власне вікно завантаження", "The mod's download window");
     static final String DOWNLOAD_WINDOW_NOTE = pick("С выбором качества. Если выключить, TikTok скачивает сам.",
             "З вибором якості. Якщо вимкнути, TikTok завантажує сам.",
@@ -1343,6 +1366,10 @@ final class Text {
     static final String ADMIN_WAITING = pick("Ждёт код", "Чекає код", "Waiting for its code");
     static final String ADMIN_FORGET = pick("Отключить", "Вимкнути", "Remove");
     static final String ADMIN_PROMO = pick("Промокоды", "Промокоди", "Promo codes");
+    static final String ADMIN_NOTE = pick(
+            "Генерация промокодов и управление устройствами админки.",
+            "Генерація промокодів і керування пристроями адмінки.",
+            "Generate promo codes and manage admin devices.");
     static final String ADMIN_PROMO_NOTE = pick(
             "Создай код и выбери, сколько раз его можно активировать.",
             "Створи код і вибери, скільки разів його можна активувати.",

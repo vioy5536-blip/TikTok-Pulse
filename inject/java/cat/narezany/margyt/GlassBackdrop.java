@@ -114,7 +114,7 @@ final class GlassBackdrop {
             else{tree.removeOnGlobalLayoutListener(this);tree.removeOnScrollChangedListener(this);tree.removeOnWindowFocusChangeListener(this);}
         }
         private boolean active(){
-            View view=host.get();if(disposed || !Design.frosted() || view==null || !view.isShown() || view.getWindowVisibility()!=View.VISIBLE)return false;
+            View view=host.get();if(disposed || !Design.frosted() || DevicePerformance.light() || CommentStyle.anyOpen() || view==null || !view.isShown() || view.getWindowVisibility()!=View.VISIBLE)return false;
             for(View owner:new ArrayList<>(owners.keySet()))if(owner!=null && owner.isAttachedToWindow() && owner.isShown()
                     && owner.getAlpha()>.01f && owner.getGlobalVisibleRect(visible))return true;
             return false;
@@ -226,6 +226,8 @@ final class GlassBackdrop {
         void update(){
             if(!active())return;
             prepare();if(frame.bitmap==null)return;
+            View shown=root.get();
+            if(layout && frame.ready && shown!=null && CommentStyle.open(shown))layout=false;
             if(layout){
                 // The screen behind is drawn again in software for every layout, and while a list
                 // scrolls that was every frame. Once in a while is enough for something blurred.

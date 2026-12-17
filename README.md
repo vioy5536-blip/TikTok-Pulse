@@ -31,7 +31,7 @@ v2.4.1 (автор — `narezany`). Исходники мода, сборщик�
 | | |
 |---|---|
 | База | форк MargyT v2.4.1 |
-| Версия мода | 1.0.0 (`VERSION`) |
+| Версия мода | 1.1.0 (`VERSION`) |
 | TikTok в сборке | 47.2.41 |
 | Пакет | `com.zhiliaoapp.musically` |
 | Android | 6.0+ (minSdk 23) |
@@ -210,6 +210,12 @@ APK появится в `build/`. Первая сборка идёт дольш�
 ```bash
 ./build.sh path/to/tiktok.apk --accent 8DD1B0
 ```
+
+Включить админ-панель в клиенте (промокоды, управление устройствами, метки профилей):
+```bash
+./build.sh path/to/tiktok.apk --admin-uid 1234567890123456789 [--admin-sec-uid sec_uid]
+```
+Или через переменные окружения `MARGYT_ADMIN_UID` и `MARGYT_ADMIN_SEC_UID`. На сервере используются `ADMIN_UIDS` и `ADMIN_SEC_UIDS` (см. `.env.example`).
 
 Без `--keystore` сборка подписывается debug-ключом. Такой APK не встанет
 поверх релизной подписи: Android откажет в обновлении. Для своего ключа:

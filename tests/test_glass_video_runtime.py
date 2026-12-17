@@ -12,6 +12,7 @@ class GlassVideoTest(unittest.TestCase):
     def test_current_cell_events_and_idle(self):
         sources={
             'cat/narezany/margyt/PlayerTools.java':'package cat.narezany.margyt;class PlayerTools{static void heard(Object owner,String id){}}',
+            'cat/narezany/margyt/ResumeWatch.java':'package cat.narezany.margyt;class ResumeWatch{static long position=-1;static void resumed(Object owner,String id){}static void progress(Object owner,String id,long time){position=time;}static void paused(Object owner,String id){}}',
             'android/os/Looper.java': 'package android.os;public class Looper{static final Looper MAIN=new Looper();public static Looper getMainLooper(){return MAIN;}public static Looper myLooper(){return MAIN;}}',
             'android/os/Handler.java': 'package android.os;public class Handler{public static int posts;public Handler(Looper l){}public void post(Runnable r){posts++;r.run();}}',
             'android/os/SystemClock.java': 'package android.os;public class SystemClock{public static long now=1000;public static long uptimeMillis(){return now;}}',
@@ -122,6 +123,7 @@ public class Test{
   textureController.post=new Post("recycled");texture.texture.stamp=3;GlassVideo.frameUpdated(texture.texture);check(GlassBackdrop.frames==2,"late frame from recycled binding ignored");
   Design.enabled=false;events=GlassBackdrop.events;SystemClock.now=10000;GlassVideo.progress(current,"next",1000);
   check(GlassBackdrop.events==events,"MD3 does no video capture work");
+  check(ResumeWatch.position==1000,"the resume position is heard even with the glass design off");
  }
 }
 '''

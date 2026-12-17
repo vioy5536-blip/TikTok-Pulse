@@ -329,6 +329,8 @@ final class Local {
         add("Автор LotusTok: призрак, папки, редактор интерфейса, анимация набора и другое", "Автор LotusTok: привид, папки, редактор інтерфейсу, анімація набору та інше", "Made LotusTok: the ghost, folders, the interface editor, the typing animation and more");
         add("Плагин для TikTok Pulse: из него призрак и длинные комментарии", "Плагін для TikTok Pulse: з нього привид і довгі коментарі", "A TikTok Pulse plugin: the ghost and long comments come from it");
         add("Часть дизайна TikTok Pulse", "Частина дизайну TikTok Pulse", "Some of the TikTok Pulse design");
+        add("Автор TikTok Margyt, на базе которого построен TikTok Pulse", "Автор TikTok Margyt, на базі якого побудований TikTok Pulse", "Author of TikTok Margyt, on which TikTok Pulse is built");
+        add("Дал большую часть идей и внёс большой вклад в разработку", "Дав більшу частину ідей і вніс великий внесок у розробку", "Gave most of the ideas and made a major contribution to development");
         add("Код плагина не удалось разобрать: ",
                 "Код плагіна не вдалося розібрати: ",
                 "The plugin's code could not be read: ");
